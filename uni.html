@@ -1,0 +1,1742 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#fcfbf6"><title>大学四年 · 竖屏 1.2</title><style>html{--ink:#25342f;--muted:#69786e;--pine:#126652;--paper:#fcfbf6;--rule:#dfe4db;background:#e9ece6;color:var(--ink);font:16px/1.56 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#e9ece6}
+button,select,input{background:none;border:0;color:inherit;font:inherit;-webkit-appearance:none;appearance:none}
+button,select,a{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{min-height:40px;padding:4px 9px;font-size:14px;border-radius:7px;font-weight:550}
+button:disabled{opacity:.48}button:not(:disabled):active{background:#dfebe4}button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid #087765}
+h1,h2,h3,p{margin:0}svg,img{display:block;max-width:100%;height:auto}a{color:var(--pine)}
+small,.minor{font-size:12px;color:var(--muted);line-height:1.55}
+.icon{display:inline-block;width:18px;height:18px;vertical-align:-3px}
+.row,.split,.actions,.link{display:flex;align-items:center;gap:7px}.split{justify-content:space-between}.actions>*{flex:1}.link{justify-content:center}.center{text-align:center}.full{width:100%}
+main{background:var(--paper);width:100vw;width:100dvw;height:100vh;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow:hidden}
+.widthBtn{display:none}
+.journal,.arrival,.report{height:100%;overflow:auto;overscroll-behavior:contain}
+.arrival{display:flex;flex-direction:column}.arrival>*{flex-shrink:0}.arrival header{padding:9px 5%}.arrival h1{font-size:22px;letter-spacing:.08em}
+.panorama{width:100%;height:min(17.5dvh,165px);filter:saturate(.68)}.info{padding:20px 5% 10px}.info h2{font-size:22px}.info p{font-size:15px}
+.meta{margin-top:12px;color:#4e625a;font-size:14px!important}
+.nick{display:block;color:var(--muted);font-size:12px}.nick input{width:100px;font-size:16px;display:block;border-bottom:1px solid #c9d1ca;border-radius:0;color:var(--ink)}
+.roommateHead{margin-top:22px;padding-top:15px;border-top:1px solid var(--rule)}.mates button{display:flex;width:100%;align-items:center;gap:10px;border-radius:0;padding:8px 0;text-align:left;min-height:52px}.mates b{font-size:15px;min-width:34px}.mates small{flex:1;text-align:right}
+.head{display:inline-block;width:36px;height:36px;border-radius:50%;overflow:hidden;flex:none}
+.foot{margin-top:auto;padding:12px 5% 20px}.foot .primary,.save{flex:1}.primary,.outline,.save,.white{min-height:46px;text-align:center;font-size:15px;background:#edf1ea;color:var(--pine);border-radius:8px;padding:8px 16px}.primary,.on,.play,.primary:not(:disabled):active{background:var(--pine);color:white}
+.prefs{font-size:14px;margin-bottom:9px}.prefs select{font-weight:580}.prefs button{padding-right:1px}.toggle{display:inline-block;background:#becac1;border-radius:30px;width:31px;height:18px;position:relative;vertical-align:-4px;margin-left:5px}.toggle:before{content:'';position:absolute;width:14px;height:14px;top:2px;left:2px;border-radius:50%;background:white}.toggle.yes{background:var(--pine)}.toggle.yes:before{left:15px}.resume{margin-bottom:8px}
+.journal{display:flex;flex-direction:column;overflow:hidden}
+.journalTop{padding:10px 5% 0;border-bottom:1px solid var(--rule);flex-shrink:0}.journalTop .row{gap:2px}.journalTop .row button{padding:3px 6px;color:#516159}
+#today{font-size:20px;font-weight:660;line-height:1.25;letter-spacing:.02em}#today span{font-weight:500;font-size:16px}
+.termProgress,.playhead{height:2px;background:#e3e8e0;margin-top:9px}.termProgress b,.playhead div{height:100%;display:block;background:#418775}
+#quick{display:flex;align-items:center;justify-content:space-between;width:100%;font-size:12px;color:#56665d;min-height:49px;text-align:left;padding:4px 0;font-weight:450}
+#quick span{white-space:nowrap;position:relative}#quick b{color:#172f27;font-size:15px;letter-spacing:-.02em}#quick sup{position:absolute;right:0;top:-8px;font-size:10px;font-weight:620}
+.gain{color:#107961}.loss{color:#b25a3b}
+.reader{position:relative;min-height:0;flex:1}
+#feed{-webkit-mask-image:linear-gradient(transparent,#000 13px);mask-image:linear-gradient(transparent,#000 13px);padding:0 5% 10px;height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d4dcd4 transparent;overflow-anchor:none;outline:none}
+.termline{display:flex;align-items:center;gap:16px;font-size:12px;font-weight:600;letter-spacing:.12em;color:#63756c;padding:18px 0}.termline:before,.termline:after{content:'';height:1px;flex:1;background:var(--rule)}
+.lineItem{display:grid;grid-template-columns:43px 1fr;column-gap:10px;position:relative}
+.lineItem time{font:500 12px/1.65 system-ui;margin-top:5px;color:#6c8076;letter-spacing:.02em}
+.words{font-size:16px;letter-spacing:.012em;line-height:1.82;border-left:1px solid #d5ddd5;position:relative;padding:0 0 21px 16px}
+.words:before{content:'';position:absolute;left:-4px;top:11px;width:7px;height:7px;border-radius:50%;background:#b1c1b7;box-shadow:0 0 0 4px var(--paper)}
+.lineItem:last-child .words:before{background:#17705b;box-shadow:0 0 0 4px #d4ebe1}
+.lineItem:last-child time{color:var(--pine);font-weight:700}.lineItem:last-child .words{border-left-color:transparent;padding-bottom:11px}
+.myChoice,.fine,.tip,.piclink{font-size:13px;line-height:1.6;margin-top:5px;color:#146954;font-weight:530}
+.fine{color:#6a766d;font-size:12px}.tip,.piclink{min-height:29px;padding:0 10px 0 0}.piclink{color:#737c71;font-size:12px}
+#catch{position:absolute;bottom:10px;right:5%;border-radius:30px;background:var(--pine);color:white;padding-inline:15px;box-shadow:0 2px 12px #13362729}
+#decision:not(:empty){border-top:1px solid #d3e2d9;background:#f1f6ef;padding:5px 5% 7px;max-height:39%;overflow:auto}
+.decideTop{font-size:12px;color:#1a705e;display:flex;justify-content:space-between;padding:5px 0}
+.decideTop span{color:#66776f;font-weight:500}
+.choice{display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;width:100%;min-height:45px;border-top:1px solid #d9e5db;border-radius:0;padding:6px 1px;font-size:15px}.choice small{color:#377163;flex-shrink:0}.recommended{font-weight:750;color:var(--pine);background:#dceee3}
+.deck{flex:none;background:#f9faf5;position:relative;padding:8px 4% 7px}.playhead{position:absolute;top:0;margin:0;left:0;right:0}.playhead div{transform-origin:left}
+.rates{flex:1;display:flex;gap:1px}.rates button{flex:1;min-height:39px;padding:0;font-size:14px;font-weight:540}.rates .on{background:#daeae1;color:#115d4b;font-weight:730}.play{width:43px;min-height:39px}
+.actionbar{gap:0;margin-top:4px}.actionbar button{font-size:13px;padding:2px 0}.actionbar button:first-child,.actionbar button:last-child{color:var(--pine);font-weight:620}.actionbar button:last-child{flex:1.12}
+@media(min-width:620px){main{width:min(100vw,clamp(350px,51dvh,492px));height:min(100dvh - 24px,976px);box-shadow:0 3px 35px #21382410;border-radius:10px}.widthBtn{display:inline-block}body.wide main{width:100vw;height:100dvh;border-radius:0}.wide .journalTop,.wide #feed,.wide #decision:not(:empty),.wide .deck{padding-inline:max(5%,calc((100vw - 1000px)/2))}.wide .arrival,.wide .report{width:min(100%,840px);margin:auto}}
+@media(max-height:725px){.arrival header{padding-block:4px}.info{padding-block:12px 3px}.roommateHead{padding-top:8px;margin-top:13px}.mates button{padding-block:5px;min-height:45px}.foot{padding-block:4px 12px}.journalTop{padding-top:6px}.termProgress{margin-top:5px}#quick{min-height:43px}.words{padding-bottom:14px;font-size:15px;line-height:1.7}.choice{min-height:40px}.deck{padding-block:6px 2px}.actionbar{margin-top:0}.panorama{height:14dvh}}
+@media(max-width:360px){.lineItem{grid-template-columns:34px 1fr}.words{padding-left:11px}.mates button{gap:5px}.mates small{font-size:11px}.choice{font-size:14px}#quick{font-size:11px}#quick b{font-size:13px}.deck{padding-inline:3%}.actionbar button{font-size:12px}.rates button{font-size:13px}}
+@media(max-height:510px){.journalTop small,.termProgress,.decideTop{display:none}.journalTop{padding-block:0}#quick{min-height:30px}.deck{padding-block:2px}.deck button{min-height:31px}.choice{min-height:34px}.journalTop .row button{min-height:32px}#decision:not(:empty){padding-block:0;max-height:32%}}
+
+dialog{color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:21px;padding:0;width:min(94%,460px);max-height:88dvh;box-shadow:0 6px 0 var(--ink);overscroll-behavior:contain}dialog::backdrop{background:#0d203b94;backdrop-filter:blur(3px)}.modalhead{padding:10px 16px 8px;position:sticky;top:0;background:var(--paper);z-index:1;border-bottom:1px solid var(--rule)}.modalhead h2{font-size:20px}.modalhead button{font-size:22px;background:#ebe8d8;border-radius:50%;width:40px;height:40px;line-height:1}.inside{padding:15px 17px 22px}.inside p{font-size:15px;margin-bottom:10px}.entry{padding:13px 0;border-bottom:1px dashed var(--rule)}.entry p{margin:5px 0}.entry b{font-size:15px}.entry small{display:block}.inside .entry:last-child{border-bottom:none}.inside h3{font-size:17px;margin-top:15px}.inside .primary,.inside .outline{margin-top:12px;font-size:16px}
+.stepper button{background:white;border:1.5px solid #383f51;width:40px;font-size:18px}.stepper b{min-width:20px;text-align:center}.alloc{display:flex;gap:4px;margin:10px 0}.alloc i{height:12px;border-radius:3px;flex:1}
+.presets{display:flex;flex-wrap:wrap;gap:6px}.presets button{background:#e9e6d4;font-size:13px}.presets .on{color:white;background:var(--pine)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.grid button{background:white;border:1.4px solid var(--ink);padding:0 0 8px;overflow:hidden}.grid button svg{margin-bottom:6px}.locked{background:#e8e6d9;text-align:center;border-radius:12px;font-size:13px;color:var(--mute);padding:18px 8px;line-height:1.8}
+.report{padding-bottom:calc(22px + env(safe-area-inset-bottom))}.report .photo{padding:0 4%}.photo img{border:1.5px solid var(--ink);border-radius:14px;width:100%;display:block}.report .row{margin:12px 0}.report a{text-decoration:none;color:var(--ink)}.report h2{font-size:21px}.report .primary{flex:1}.report .minor{display:block}.report .more{margin:14px 0 4px}.report .more button{font-size:14px;padding:7px 2px}.summary{margin:20px 0 10px}
+#toast{position:fixed;pointer-events:none;left:50%;bottom:16%;max-width:90%;width:max-content;transform:translateX(-50%);font-size:14px;padding:10px 18px;border-radius:14px;color:white;background:var(--ink);opacity:0;z-index:4}#toast.show{opacity:1}
+
+:root{--sun:#206854;--mute:var(--muted);--mint:#ddf4ec}.pad{padding:0 5%}.report .bar{flex:1;border-radius:3px;background:#e6ebe4;overflow:hidden}.report .bar i{display:block;height:100%}.report .entry .row b{min-width:54px;text-align:right;font-size:13px}.report .save{flex:initial}.report a{min-height:46px}
+dialog{border:none;box-shadow:0 14px 40px #15251b30;border-radius:13px;background:var(--paper);color:var(--ink)}.stepper button{border:1px solid #cbd3cb}.collector{position:relative}.collector .sticker{position:absolute;width:29%;bottom:5%;left:4%;transform:rotate(-12deg)}.sticker svg{height:auto;width:100%}.practice{margin:6px 0}
+</style></head>
+<body><main id="app"></main><dialog id="sheet"></dialog><div id="toast" role="status"></div><script>
+'use strict';
+// 四年里的专业课、兼职和课题。下标也是存档所用的稳定编号。
+const schools=[
+ ['江湾大学','老图书馆通宵层','学业','十点多，老图书馆楼下开始清场。你抱着书搬去通宵层，江风从窗缝里直往袖口灌。'],
+ ['海榕理工','周末工坊','项目','周六跟着学长去工坊，头回用线锯，你把一块木板锯得坑坑洼洼。剩下半天都在磨那条边。'],
+ ['南川学院','百团长街','社团','下了课你爱绕去百团长街。粤语社每周教一句点菜的话，你已经会说“少冰”了。'],
+ ['西陵大学','山顶美育课','兴趣','往山顶赶美育课，半道出了身汗。你坐在画室外面吹了会儿风，等铃响完才进去。']
+]
+const homes=[
+ ['家开小吃铺','周末得帮忙',9,'班里约了周六去烧烤。店里帮工的阿姨请假，你得回去顶一天。群里还在问你，周日呢？','寒假回去还得看店。你跟家里商量，下午两点到四点没什么客人，想去隔壁打会儿台球。'],
+ ['双职工家庭','旧电脑能用',10,'你跟爸说带来的旧电脑一开表格就卡。他下了夜班才回消息，让你暑假带回来加根内存条。','爸妈各发了一张排班表。你挑了个他俩都休息的日子回去，想一起下馆子。'],
+ ['三代同堂','有人寄夜宵',10,'外婆托人捎了袋芝麻饼。你嫌干，搁了两天。昨晚饿了，泡在热牛奶里吃了三个。','外公在电话里问你，寒假能不能教他打视频。你说行，得拿他自己的手机教。'],
+ ['父母跑长途','寒暑假能搭车',10,'爸妈这周跑南线，晚上九点多才停下吃饭。你隔着屏幕陪他们在服务区聊了十分钟。','爸说回程要晚两天，问你等不等。你查过火车票，决定多住两天寝室，搭家里的车回去。']
+]
+const gifts=[['过目不忘','复习更快'],['拆装能手','项目上手快'],['自来熟','更容易交朋友'],['节拍很准','专长练得快']]
+const habit=['晨型','夜猫子','随和派'],traits=['爱较真','热心肠','点子多','有耐心']
+const rooms=['team','shop','radio','lab','stage','track'], colors=['#ff8255','#ffcd51','#50c9b8','#86bef9','#f7a7b8','#94cd81','#ffe6a0']
+const items=['一把备用鼠标','一叠没印职位的名片','一支缠着蓝胶带的录音笔','一本压着羽毛的笔记本','半张没撕干净的戏票','两只不一样大的秒表']
+const favors=['把坏掉的键盘改成了抢答器','把报名表印在了旧名片背面','给摊位录了段有模有样的吆喝','画了张精确到每棵树的地图','拉了两个路过的人现场对戏','骑车把落在寝室的展板扛了过来']
+const majors=[
+ ['自动化','循迹小车','老师让你给循迹小车调速。后排一个劲儿地喊“再快点”，你也想试试它开多快会冲出弯道。','电路实验两人一组。这回你接线，搭档调示波器。','考自动控制原理之前，你把书上的例题又算了一遍。','毕设做的是水温控制。等水凉的工夫，你跟同组的同学下了盘象棋。'],
+ ['汉语言文学','短篇集','课上聊喜欢的小说。你差点报了本没读完的名著，想想还是说了那本追了两年的网文。','写作课要互评短篇。你把自己那篇夹在一摞稿子中间，实在不想第一个被念。','古代文学开卷考。你花了一晚上给那四册书贴标签。','改论文改烦了，你从书架上摸了本侦探小说，坐在过道里看完了头两章。'],
+ ['城乡规划','街巷图','凭记忆画校园图。你跟同桌争了半天食堂有几个门，下课特意绕过去数了一遍。','小组去老街量铺面。卷尺老是拦着人过，后来你蹲在门边，等人少了再拉开。','评图前晚，你们在打印店排了一个多钟头。轮到你时，老板说只剩哑光纸了。','毕设要做社区改造。你去看了趟早市，卖菜的推车占了半边路，送孩子的电动车挤在另一边。'],
+ ['食品科学','感官评价','三小杯苹果汁，挑出味道不同的那杯。你本来挺肯定，来回一喝又拿不准了。','烘焙实习，你们组的面包发得慢。别组都在收拾了，你还守在醒发箱边上。','参观乳品厂，你在灌装车间的玻璃窗前站了很久。想看清吸管是怎么贴上去的。','毕业论文的样品照得重拍。你找了张干净的白纸垫在盘子底下，端到窗边。'],
+ ['计算机科学','校园寻路','第一回上机，你老往邻座那儿瞄。他打字真快。下课你问他用哪个网站练的。','数据结构课做校园寻路。你跟同学商量好，他写程序，你拿着手机去掐两栋楼之间的步行时间。','准备计算机组成原理考试。你跟同学找了间空教室，轮着上黑板画电路。','毕设演示限五分钟。你把注册那段跳过去，试讲了一遍，四分四十秒。'],
+ ['视觉传达','字样采集','第一份作业要拍十个手写字。你在菜市场逛了半天，最喜欢卖鱼那家写的“鲜”。','字体课要交一组店招，你描了两个晚上。','包装打样要按张付钱，你把盒子的展开图往边上挪了挪，跟同桌拼了一张。','毕设的海报贴上墙，你走到楼梯口看了眼。主标题还行，底下那行小字得放大。']
+]
+// 各专业依次为大二十月、大三十二月、大四四月。每组按投入较少、投入较多排列。
+// 每次只替换 majors 中当期的一段，和前后两次的取值无关。
+const majorForks=[
+ [
+  ['电路实验快下课了，示波器上还是一条直线。你去隔壁组借了根探头，打算再试一次。','你提前对着电路图排过线，今天接得快。剩下二十分钟，跟搭档换了个位置，示波器也上手调了一回。'],
+  ['自控只顾着背公式。碰上要画图的题，你又得翻书。','复习自控，你给自己出了道题。先在纸上画好曲线，再开电脑跑一遍，差得不多。'],
+  ['毕设的水温一直忽高忽低。你跟老师约了周五看装置，剩两天，得抓紧调。','毕设的温控装置，冷水、温水你都试了几遍。下午空出来，正好赶上院里的球赛。']
+ ],[
+  ['轮到你交短篇了，后半截还没写。你先把开头传进小组群，问他们愿不愿意往下看。','改到第三稿，你把短篇里那场吵架念给同桌听。她也来了兴致，抢着念另一个人的词。'],
+  ['古代文学开卷考。光是找那首诗在哪一册里，你就翻了快十分钟。','考古代文学可以带书。你把常考的那几位诗人单列了一张表，按页码一翻就到。'],
+  ['论文里有几段引文没记页码。书都还了，你得再跑一趟图书馆。','论文改完一稿，你约老师聊结尾。两人有一处说不到一块儿，你想再翻翻原著。']
+ ],[
+  ['你漏量了拐角那排铺子，周六还得跑趟老街。','老街去了两回。你给沿街的铺面编了号，收摊才能看见的那几个小门也画进去了。'],
+  ['明早评图，你才开始排版。打印店说今晚不接大图了，你问同学校外哪家还开着。','交图前你先印了张小的，把几条淡得看不见的路描深了些。趁午休人少，大图也印出来了。'],
+  ['毕设要改造的小区，你只在午后去过一趟。老师问早高峰堵在哪儿，你没敢乱指。','你连着三天去小学门口看放学。家长们爱在树底下等，你在毕设图上给那儿添了排长凳。']
+ ],[
+  ['烤完面包才补实习记录。你跟搭档都想不起第二盘几点进的炉，只好空着。','做面包时你多揉了一小块面，隔几分钟扯开看看。这次总算能拉出透亮的薄膜了。'],
+  ['乳品厂参观报告今晚就得交。后半程你光顾着拍照，回来找同学核了半天工序。','参观乳品厂前，你攒了半页问题。带队老师看你还没问完，把你留在最后一组，跟师傅多聊了会儿。'],
+  ['补论文里的表格，你对着两个文件夹犯了愁。最后一批样品的重量记在哪儿了？','毕设试了几种饼干配方。你自己最喜欢的那一批，好几个人在试吃表上写了“太硬”。']
+ ],[
+  ['校园寻路的作业快到期了。你先挑了常去的几栋楼，线路一多就跑不出结果。','你找同学试用校园寻路。他一上来就搜“二教”。你把大家平时喊的楼名也加了进去。'],
+  ['明天考计算机组成原理，你手里那套往年卷才做了半张。','复习计算机组成原理，你把老是算错的那几道题单独抄出来，隔天早上重新做了一遍。'],
+  ['毕设在自己电脑上跑得好好的，换到教室就报错。你借了投影线，打算带自己的电脑去。','你请隔壁寝室的同学试用毕设程序，自己坐边上记。好几次都忍住了没告诉他点哪儿。']
+ ],[
+  ['还差半张店招没描完。下课了你也没动，趁教室空着接着画。','你把店招印了两份，贴在教室后墙比较。远看，还是笔画粗的那张更顺眼。'],
+  ['包装作业你拖到今晚才动手。纸盒折到最后，盖子短了一截，只能拆开重画。','交包装作业前你拿废纸折了三个盒子，挑了个单手就能打开的去打样。'],
+  ['毕设展板还空着一大块，你推了周末的聚餐，借了间空教室拍作品。','你把毕设海报带到展厅试贴。下午两点西边那面墙反光，跟同组商量换到了门边。']
+ ]
+]
+const projects=[
+ ['空座调查','library','跟老师做空座调查','去图书馆数空座，你分到二楼西区。每隔半小时走一圈，剩下的时间可以看自己的书。','你跟同学数的空位差了快一排。他把桌上有书、椅子上没人的也算进去了。','你们给座位表添了一栏，单记放了东西没坐人的。到饭点，这一栏尤其难数。','整理空座调查的表格，你把几个考试周单独拿了出来。那几周连楼梯口都有人背书。','二楼西区靠墙添了一排桌子。你进去转了转，坐下试了试腿伸不伸得开。'],
+ ['周末修理铺','workshop','去志愿维修摊值班','头回去维修摊，你负责登记。有个同学送来一副耳机，给你演示线弯到哪儿就没声了。','维修摊积了好些没人取的东西。你照着本子挨个联系，有人早买了新的，托你把旧的送人。','你提议把修理摊开到宿舍楼下。小毛病当场修，费工夫的跟人约好下周再拿来。','这周轮到你带新人。她想自己换个鼠标滚轮，你在旁边帮她收着拆下来的小螺丝。','周末修理摊少个人。你答应去顶半天班，下午得留给自己。'],
+ ['夜市合订本','market','和室友办份小报','你和室友印了二十份夜市小报。头版画了张地图，从南门出去，先是三家炒饭摊。','小报上写着六点出摊，有同学跑去扑了空。你又去问了一趟，摊主说得等孩子放了学。','卖凉皮的大姐愿意聊聊怎么备料。你跟她约了下午三点，带了个本子去店里。','你们把几期夜市小报订成一册。彩印太贵，商量来商量去，只留封面那碗凉皮是彩色的。','有个新生想给夜市小报写稿。你跟他约了周五晚上，一块儿去尝尝他推荐的那家炒粉。']
+]
+const facts={
+ gpa:['大课为什么更拉分？','4 学分的课得 3.0，2 学分的课得 4.0，按学分加权就是 (4×3＋2×4)÷6 ≈ 3.33。本局按学期学分加权，真实换算看各校规定。','湖南大学教务处 · 平均学分绩点计算办法','https://jwc.hnu.edu.cn/info/1143/7637.htm'],
+ sound:['为什么调小声音还会破？','如果录音时波形顶端已经被削平，后来调小音量只会把那段平顶一起缩小。先拿现场最大的一声试音，留点余量。','Audacity 官方手册 · 录音与削波','https://manual.audacityteam.org/man/faq_recording_how_to_s.html'],
+ bird:['玻璃前面有什么？','玻璃能映出树和天空，鸟可能把倒影当成通路。调查者会先选楼、设计巡查路线，连周围种的树也记下来。','昆山杜克大学 · 鸟撞建筑调查','https://news.dukekunshan.edu.cn/zh-hans/research-news/duke-kunshan-releases-first-nationwide-survey-bird-window-collisions/'],
+ median:['平均排多久，和你一样吗？','三个人分别等了 2、3、25 分钟。平均值是 10 分钟，排在中间的数只有 3 分钟。遇到特别长的一次，两种说法会差很远。','国家统计局 · 平均数与中位数','https://www.stats.gov.cn/zs/tjws/tjbk/202301/t20230101_1912927.html']
+}
+const terms=['大一上','大一下','大二上','大二下','大三上','大三下','大四上','大四下'], axes=['学业','项目','社团','兴趣'], weights=[19,24,21,22,20,18,13,8]
+const calendar=[
+ '9 9 10 11 11 12 1','3 3 4 5 5 6 7','9 10 10 11 11 12 1','3 3 4 5 5 6 7',
+ '9 9 10 11 11 12 1','3 4 4 5 6 6 7','9 10 10 11 12 12 1','3 4 4 5 5 6 6'
+].map(a=>a.split(' '))
+const anecdotes=[
+ [['早八幸存者','难得起早，你吃完一碗热馄饨才去上早八。'],['校车末班','末班校车上没几个人。你挨着窗户坐，把明天上课要读的几页看完了。'],['选课运气','选课时你随手勾了门电影赏析。这周放的片子你特别喜欢，下课追出去问老师要片单。']],
+ [['报告分工','小组汇报，你不想上台，主动把做幻灯片的活儿揽了。'],['充电宝','下午在外面拍素材，手机快没电了。你跟同组的两个人轮着用一个充电宝。'],['工位','工作室里总算有张桌子给你用了。靠门，谁进来都能看见你在干嘛。']],
+ [['招新摊位','社团摆摊，有人问每周要开几次会。你照实说了，忙起来得三次。'],['集体照','社团合照你站在最边上。摄影的同学发来两张，你挑了张自己没闭眼的。'],['活动经费','社团想多租一支话筒，经费差了点。你去隔壁社团借，答应散场就还。']],
+ [['路灯下','晚饭后你沿着操场散步，路灯亮起来才往回走。'],['天台的风','你去天台收被子。风里有股楼下烤红薯的味道。'],['礼物','那副耳机丢了个耳帽。盒里还剩两对，都大了一号。']]
+]
+
+;
+const stories = [
+  {
+    name: '阿哲', club: '校电竞队', skill: '枪法', invite: '去给阿哲补位', role: '临时替补',
+    start: [
+      '你这鼠标左键不太灵，买电脑送的。阿哲把他那只红的拔给你用，自己去翻书包底下的备用鼠标。',
+      '你往小路上放了三枪，一枪没中。对面五个人全回头找你，阿哲从后面打掉四个。',
+      '印队服那天，阿哲在群里催你，背后印什么名？你忙着抢课，回了句“再等一下”。周五发衣服，你才知道他真报上去了。',
+      '这学期你俩固定守小路。',
+      '阿哲嫌你老是自己往前摸。你说我喊了你不来。晚上调了训练录像看，你那麦从头到尾都没开。',
+      '校赛打到决胜局。阿哲往左边一让，你就知道他要扔闪了。',
+      '阿哲找人借了台旧相机，说下次拍点场下的。每次赢了你们都挤在电脑前看回放，屏幕上全是对面怎么死的。',
+      '试训那晚，你跟新生对枪，三比十七。名单下来，你又成了替补。你问阿哲：“你早就知道了吧？”他嗯了一声。'
+    ],
+    ask: '你在台下帮忙录像。半决赛刚打完第一张图，学弟跑下来说手抖得厉害，问你能不能换他。',
+    options: ['把相机交给领队，我上', '陪他歇会儿，听他怎么说'],
+    ends: [
+      {
+        role: '校队选手', title: '再等一下',
+        tail: [
+          '你把红鼠标插上。阿哲挨过来，小声问你是不是还生他的气。你说回去再说，这把小路我去。',
+          '那场半决赛还是输了。开春头一次约训练赛，你跟阿哲一起去的。这回他先来问了你。',
+          '周三你有课，学弟替你打。周五他去做家教，你来。',
+          '毕业赛最后一把，还剩你俩。你刚喊了声左，阿哲的枪就响了。你摘了耳机，听见他也在喊左。',
+          '你问红鼠标还要不要。阿哲说你都把我拇指搁的那块儿磨白了，拿走吧。'
+        ]
+      },
+      {
+        role: '随队摄影', title: '第六个人',
+        tail: [
+          '你拿相机拉近给他看。前排两个观众凑在一块儿点外卖，谁也没看台上。学弟看了一会儿，说再让我打一张吧。',
+          '剪招新片，发现半决赛赢的那一秒，阿哲习惯性地回身找你击掌。你隔着镜头喊了声好，声音大得都破了。',
+          '这学期出门比赛，你只带了相机。',
+          '毕业赛打完，你拍了张全队合照。阿哲看了半天，没说好也没说不好，问了句“你这能定时吧？”',
+          '阿哲洗了两张合照。你留了后拍的那张，从场边跑回来没站稳，半个人压在他身上。'
+        ]
+      }
+    ]
+  },
+  {
+    name: '小齐', club: '创业协会', skill: '谈单', invite: '进小齐的创业群', role: '学生合伙人',
+    start: [
+      '创业群里天天有人发比赛通知。小齐倒是私聊了你一句：“你会做记账软件吗？就最简单的那种。”',
+      '他爸在县道边开洗车店。你听了两遍叔叔发来的语音，听清一句“这人还剩几次”。后半段全是水枪声。',
+      '五一跟小齐回去，叔叔正拿吹风机烘账本。有位大姐说卡上还剩三次，纸都粘一块儿了，叔叔说行，就算三次。',
+      '暑假做的记账软件，叔叔用上了。',
+      '你去店里看了一下午。来辆车，叔叔就得放下水枪，擦手，过去问人家办卡时留的是谁的手机号。',
+      '换成查车牌，隔着玻璃就看得见。小齐趁周末回去帮他爸补了两天的号。',
+      '报校里的创业赛，师兄给封面放了三辆跑车。小齐嫌土，拿店门口那张照片一换，又觉得还是跑车好看。',
+      '初赛过了。叔叔还给介绍了隔壁镇上的两家店，小齐总算敢开口跟人谈钱了。'
+    ],
+    ask: '约好去店里试用的那天，正赶上复赛。小齐得回去一趟，问你一个人上台讲行不行。',
+    options: ['我去讲，你回店里', '一起回去，复赛就算了'],
+    ends: [
+      {
+        role: '路演主讲', title: '一家洗车店',
+        tail: [
+          '评委问有几家店在用。你答一家。剩下几分钟，索性把叔叔怎么跑到车窗前问手机号，又怎么换成查车牌，给他们讲了讲。',
+          '三等奖的奖状寄到了。小齐他爸问能不能给他。',
+          '隔壁镇上那两家，一家嫌贵，一家嫌麻烦。你回协会讲路演，把计划书里那张满县城插旗的地图删了。',
+          '小齐突然问你还记不记得那套东西怎么装。他爸换手机了，你俩跟叔叔打了四十分钟视频。',
+          '小齐发来店里新换的价目表。你放大看了看，三等奖状就挂在旁边。'
+        ]
+      },
+      {
+        role: '产品开发', title: '第一笔三百块',
+        tail: [
+          '一家没谈成。另一家老板娘每周有两天要去城里带外孙，她就想回来翻翻账，看那两天谁当班，谁收的钱。',
+          '你们照着她的交班账本改了五遍，收了三百块。小齐把钱分了，一人一百五。回校的高铁票一百五十五。',
+          '周日早上七点，老板娘连发四条语音。你认命地爬下床开电脑。',
+          '店里换人了，新来的不会用。你录了个两分钟的操作视频。老板娘说慢点，我跟不上，你又录了一遍。',
+          '老板娘问下回续费给谁。你翻出当时写的收条，小齐在三百块后面写了个“终身”。'
+        ]
+      }
+    ]
+  },
+  {
+    name: '陈放', club: '广播站', skill: '收音', invite: '跟陈放去广播站', role: '点歌员',
+    start: [
+      '头一次试音，你贴着话筒念“听众朋友们”。陈放把耳机给你戴上，那个“朋”字把你自己吓了一跳。',
+      '你俩分到周四傍晚那一档。点歌箱里有张纸条，问二食堂靠窗第三桌的同学，是不是落了把伞。',
+      '丢伞的人找着了。你每周得多留两分钟念失物招领。',
+      '来领录音笔的同学说，里面是他练的英语听力。他自己点开第一条，一个男的在念“笋丝炒肉”。',
+      '你在二食堂排队，听着打菜师傅报菜名，耳熟。再一看，那天领笔的同学在窗口里帮忙，管他叫爸。',
+      '师傅说刚来那会儿，老有人听不懂他讲话，他就借儿子的笔，收了摊照着菜单一个个练。',
+      '去晚了，笋丝炒肉卖完了。师傅给你往饭上多浇了一勺红烧肉的汁。',
+      '二食堂十一月关门改建。陈放到窗口问师傅，最后一天想点首什么歌？师傅想了想，能让我自己说几句吗？'
+    ],
+    ask: '师傅写了满满一张纸，十二道菜，都是老客爱点的。今天的节目还剩三分钟，窗口那边正忙。',
+    options: ['接电话进直播间', '去窗口录，留到下周播'],
+    ends: [
+      {
+        role: '电台主持', title: '下一位',
+        tail: [
+          '你把电话接进直播间，冲话筒说师傅您好。那头听出是你，上来就问今天还要不要多浇点汁。',
+          '有人来要那天的录音。你从头听了一遍，菜只念到第六道，师傅就忙着招呼后面排队的人去了。',
+          '新食堂开张。三楼拐角传来一声“下一位”，你和陈放都往那边看。',
+          '你俩换到中午播了。等下了节目，师傅已经给你们装好两盒饭。',
+          '交饭卡前你又去了趟三楼。师傅说你们这届好认，打完饭都要回头跟他说声再见。'
+        ]
+      },
+      {
+        role: '声音采编', title: '二食堂，傍晚',
+        tail: [
+          '你在窗口等到收摊。师傅一口气念完十二道菜，问行了吗？你点点头。后面卷帘门卡了三下，哐，哐，哐。',
+          '陈放把关门那段单剪出来，放在节目里让人猜。第一个电话就是修门的师傅打来的。',
+          '新食堂装的感应门。你在门口来回走了几趟，耳机里净是你自己的脚步声。',
+          '站里那台老录音机还能用。你和陈放挑了些这几年录的东西，找了盘空白磁带，刚好录满一面。',
+          '去广播站还钥匙，听见那盘带子正放到师傅念菜单。你在楼梯口等他念完。'
+        ]
+      }
+    ]
+  },
+  {
+    name: '叶桥', club: '校园观察组', skill: '采样', invite: '陪叶桥去找鸟印', role: '巡查员',
+    start: [
+      '叶桥说楼下有鸟撞了玻璃，叫你去看。你找了半天没找到鸟。叶桥把你往旁边拉了两步，窗上印着一对翅膀。',
+      '开春又碰见一回。叶桥想请学校给这排窗贴点东西，后勤问哪几扇，你俩一个说东头，一个说西头。',
+      '你们按顺序给一楼的窗编了号，每周去看。到五月，东三记了四回，西边一回也没见着。',
+      '这学期周五早八。你提早去了一趟，西边头一扇上就有。',
+      '西边总是先擦。你亲眼看着阿姨拿刮子从上往下一捋，翅膀尖就剩半截了。',
+      '改到早上六点四十。你查东边，叶桥查西边，南门碰头吃早饭。',
+      '以前填的那些零怎么办？叶桥舍不得删。上个学期下大雨都来过，就为了每个礼拜都能填上。',
+      '你把旧表另存了一份，拿新记录去找后勤。这回商量定了，先在东边那排窗试贴防撞贴。'
+    ],
+    ask: '课题答辩调到周五上午。那天东边的窗要施工，新来的几个同学还不认识窗号。你和叶桥得分头去。',
+    options: ['我去讲那两张表', '我带他们认窗户'],
+    ends: [
+      {
+        role: '课题主讲', title: '西边那一列',
+        tail: [
+          '老师问西边去年怎么一次都没撞。你说不知道，那会儿去得晚，能肯定的只有我们到的时候没看见印子。',
+          '你把巡查表上“有、无”后面又加了一格，“到时已擦”。',
+          '有人借你们的表去查新图书馆。你也跟去了一次，那儿光是分清哪几扇归谁擦，就得问三个班的人。',
+          '结题报告里，你把改时间前后的表分开排。叶桥改了个错别字，别的没动。',
+          '叶桥把你签过名的头一张巡查表扫给你。下雨那天，签字的地方洇了一大块。'
+        ]
+      },
+      {
+        role: '巡查领队', title: '东三号窗',
+        tail: [
+          '你带新生从东头数到第三扇。师傅已经在揭背纸，你赶紧说等会儿，底下那半个鸟印还没拍。',
+          '收到两张报上来的照片。你把它们并排放大，拿窗框上那道划痕一比，原来是两组人各报了一次。',
+          '今年每次拍照，你都让大家往后多退一步，把窗号也拍进去。',
+          '不用你定闹钟了。早上醒来，群里已经有人说东边查完，先去吃饭了。',
+          '临走那天，叶桥陪你绕到楼后。东三的贴纸翘了个小角，你伸手按了按。'
+        ]
+      }
+    ]
+  },
+  {
+    name: '唐棠', club: '戏剧社', skill: '台词', invite: '帮唐棠守售票亭', role: '票务志愿者',
+    start: [
+      '唐棠急着去试戏，把你往售票亭里一塞，隔着小窗嘱咐你，最后两排别卖，椅子坏了。',
+      '她分到的活是在布景后面敲门。敲三下，等里头的人问谁，再敲两下。',
+      '唐棠妈妈坐了三个钟头的车来看戏。散场她问你：“她在第几幕出来的？我中间上了趟厕所，是不是给错过去了？”',
+      '唐棠说想自己写个短的，这回怎么着也得让她妈看见脸。',
+      '她把头一页给你看。一个妈妈赶到售票亭，说要一张能看清女儿的票。可惜已经散场了。',
+      '你俩试着往下编。你说，要不我这个卖票的给她演一遍？以前守着售票亭，台上说什么都听得见。',
+      '唐棠让你试试，你居然背得出半幕。',
+      '小剧场没借着。倒是礼堂门口那座旧售票亭，自从改成线上领票就一直空着，管钥匙的老师答应借你们两晚。'
+    ],
+    ask: '唐棠说有两种演法。她来演迟到的妈妈，你演售票员。或者她坐窗里，你在窗外找观众来买票。',
+    options: ['我跟你演，照本子来', '我来排，让观众买票'],
+    ends: [
+      {
+        role: '剧场演员', title: '散场以后',
+        tail: [
+          '轮到你一个人分饰两角，刚往左边一转，词忘了。唐棠隔着窗口轻轻递了半句，你才把后头的戏接上。',
+          '春天又演了两场。你现在一听见台下有人笑，就敢停一会儿了。',
+          '戏剧社办展，你和唐棠找了半天，才翻出首演那晚的第一张票根。背面还有你的半句提词。',
+          '唐棠妈妈坐在第一排。这回唐棠演到一半，得扭过头去缓一缓。她妈举着手机，一边录一边冲她摆手。',
+          '你从唐棠那儿要来她妈录的那场戏。开头晃得厉害，后面倒稳，就是没怎么拍着你。'
+        ]
+      },
+      {
+        role: '剧场导演', title: '售票亭外',
+        tail: [
+          '头一晚谁都不肯上来。你只好自己过去买了一张。等你退到旁边，后面才有人凑过来问，能买两张吗？',
+          '你把“我来晚了”四个字印到票背面。念完这句，往下想说什么就说什么。',
+          '有一场，来买票的男生说，家里只请得出半天假，能不能把女儿那一段往前挪挪。唐棠想了半天，说我去问问。',
+          '最后一晚，唐棠妈妈排在第三个。她把手伸进小窗，给女儿把衬衫领子从毛衣里翻了出来。',
+          '你去还售票亭的钥匙。老师在借用簿上划掉你的名字，往下又有两班人排着。'
+        ]
+      }
+    ]
+  },
+  {
+    name: '吴桐', club: '长跑队', skill: '配速', invite: '跟吴桐跑最后一圈', role: '陪跑队员',
+    start: [
+      '头一次跟队，你被套了两圈。最后半圈吴桐退到你边上，你喘得厉害，摆摆手让人先走。',
+      '这学期你能跟到第三圈了。',
+      '校跑的照片发在群里。你从头翻到尾，想挑张吴桐跑得好看的做生日贺卡，愣是一张也没找到。',
+      '秋天帮忙收号码布，你才看见，吴桐陪人跑到终点前十来米就拐了出去。',
+      '吴桐给你看高中运动会的照片。六个人围着吴桐鼓掌，下面一行字，“坚持到底的最后一名”。这张在他们班门口贴了三年。',
+      '开春队里来了几个跟不上的。你跟吴桐商量，往后谁也别特意倒回去陪了，干脆一开始就分个慢点的组。',
+      '你们举了面小黄旗，约好五公里跑四十分钟。头一趟快了六分钟，到操场一看，后头就剩两个人。',
+      '这次秋跑吴桐也报了名。填报名表的时候特意跟你说，想留张照片，拍完先给本人看。'
+    ],
+    ask: '慢组缺个举旗的，终点那边也在找人帮忙拍照。吴桐把号码别好了，问你今天跑不跑。',
+    options: ['跑，跟着我的旗走', '我去终点等你'],
+    ends: [
+      {
+        role: '配速员', title: '四十分钟一趟',
+        tail: [
+          '头一公里吴桐提醒你慢点。进操场前你又看了眼表，这回稳了。你把旗换到外侧，两个人并排过了线。',
+          '春天带队，你已经能一边跑一边聊晚上吃什么了。',
+          '一个新来的问能不能再慢点。你跟他试跑了一趟，改了群公告，周三加个走走跑跑的班。',
+          '毕业跑没轮到你领队。你夹在队伍中间，才发现从后面看，小黄旗得举过头顶才看得见。',
+          '临走前你和吴桐去跑了趟五公里。没带表，回来的时候食堂还开着。'
+        ]
+      },
+      {
+        role: '赛道摄影', title: '冲线那张',
+        tail: [
+          '吴桐快过线了还在找你。你站起来喊了一声，连按了几下。跑完吴桐挑了张笑得最开的，让你就发这张。',
+          '你在终点摆了把椅子，跑完想挑照片的就坐下来慢慢挑。',
+          '有个男生来回看了十来分钟。你正想说算了都发给你吧，他指着其中一张给你看，他两只脚都离地了。',
+          '毕业跑结束，吴桐接过相机，让你也去跑一趟。拱门正往下泄气，你赶在它塌下来之前冲了过去。',
+          '吴桐把你俩的冲线照洗在一张纸上。你找了把剪刀，想想又放回去了。'
+        ]
+      }
+    ]
+  }
+];
+
+;
+// 纯状态机。随机序列、挂起的选择与历史一起序列化，回看不推进时间。
+const clamp=(x,a=0,b=100)=>Math.min(b,Math.max(a,x))
+const rng=g=>((g.seed=(Math.imul(g.seed,1664525)+1013904223)>>>0)/4294967296)
+function pick(g,a){return a[Math.floor(rng(g)*a.length)]}
+function fresh(seed){
+ let g={seed:seed>>>0,id:(seed>>>0).toString(36).toUpperCase(),name:'',mates:[],log:[],past:[],used:[],route:-1,project:-1,branch:-1,dest:-1,
+  hours:[4,2,2,2],sum:[0,0,0,0],all:[0,0,0,0],stats:[0,0,0,0],energy:78,skill:0,role:'报到新生',study:0,intern:0,gpa:0,credits:0,marks:0,team:0,
+  rate:1,minutes:5,auto:false,paused:false,remain:0,n:-1,done:false,pending:null}
+ g.school=pick(g,[0,1,2,3]);g.major=pick(g,[0,1,2,3,4,5]);g.home=pick(g,[0,1,2,3]);g.gift=pick(g,[0,1,2,3])
+ g.cash=[147,268,217,190][g.home];g.initialCash=g.cash;g.earned=0;g.spent=0;g.shift=false;g.shifts=0;g.ledger=[];g.failed=0;g.lastMakeup=-3;g.limit=homes[g.home][2];g.hours[0]-=10-g.limit
+ let pool=[0,1,2,3,4,5]
+ for(let k=0;k<3;k++){
+  let i=pick(g,pool);pool.splice(pool.indexOf(i),1)
+  g.mates.push({i,sleep:pick(g,[0,1,2]),trait:pick(g,[0,1,2,3]),bond:pick(g,[30,36,42,48])})
+ }
+ g.stats[g.gift]=4;g.stats[g.school]+=3;if(g.home===1)g.stats[1]+=3
+ return g
+}
+const room=g=>g.mates.find(m=>m.i===g.route), others=g=>g.mates.filter(m=>m.i!==g.route)
+const current=g=>g.log[g.log.length-1], arc=g=>stories[g.route], epilogue=g=>arc(g).ends[g.branch]
+const term=g=>Math.floor(g.n/7),dateAt=n=>terms[Math.floor(n/7)]+' · '+calendar[Math.floor(n/7)][n%7]+' 月'
+function award(g,i,v){g.stats[i]+=v}
+function bond(m,v){m.bond=clamp(m.bond+v)}
+function invest(g){
+ const load=g.hours.reduce((a,b)=>a+b,0)
+ for(let i=0;i<4;i++){
+  g.all[i]+=g.hours[i];g.sum[i]+=g.hours[i]
+  let v=g.hours[i]*(1+(i===g.gift?.22:0)+(i===g.school?.16:0)+(i===g.major%4?.1:0))
+  award(g,i,v/3*(g.energy<22?.72:1))
+ }
+ g.energy=clamp(g.energy+(available(g)-load)*1.35+(g.home===2?.2:0)+(g.hours[3]>=3?.32:0)-.79-(Math.max(...g.hours)>6?.7:0))
+ if(g.route>=0){
+  let m=room(g)
+  g.skill=clamp(g.skill+(.35*g.hours[3]+.11*g.hours[2]+(m.trait===3?.25:0))*(1+(g.gift===3?.2:0))*(g.energy<25?.65:1))
+ }
+ routine(g);if(g.dest===0)g.study+=g.hours[0]
+ if(g.dest===1)g.intern+=g.hours[1]+.45*g.hours[2]
+}
+function settle(g,e){
+ const t=term(g),h=g.sum.map(x=>x/6),c=weights[t]
+ let val=clamp(2.27+h[0]*.18-Math.max(0,2-h[0])*.35+g.energy*.003+(g.gift===0?.16:0)+(g.school===0?.09:0)+(g.major===1?.06:0)+Math.min(g.stats[1]*.002,.17)+(rng(g)-.5)*.27+(g.project===0?.09:0)+g.team*.014+Math.min(.085,g.stats[0]*.00055),0,4)
+ val=+val.toFixed(2);g.marks+=c*val;g.credits+=c;g.gpa=g.marks/g.credits
+ g.past.push(val);g.examLoad=h[0];g.sum=[0,0,0,0]
+ g.energy=clamp(g.energy+3)
+ e.note='学期 GPA '+val.toFixed(2)+'  ·  累计 '+g.gpa.toFixed(2)+'  ·  '+g.credits+' 学分'
+ if(t===0)e.tip='gpa'
+}
+function ask(g,key,labels,hints,scores){
+ g.pending={key,labels,hints,best:scores.indexOf(Math.max(...scores))}
+}
+function choose(g,i,byAuto=false){
+ const p=g.pending
+ if(!p||!p.labels[i])return false
+ let e=current(g),m=g.mates[i]
+ e.choice=p.labels[i];e.via=byAuto;e.effect=p.hints[i]
+ switch(p.key){
+ case 'route':
+  g.route=m.i;g.role=arc(g).role;g.skill=6;bond(m,12);award(g,2,3);break
+ case 'project':
+  g.project=i;award(g,[0,1,2][i],6);if(i===1)g.energy=clamp(g.energy-4);else if(i===2)g.team+=2;break
+ case 'room':
+  g.promise=i;if(i===2){g.team+=4;others(g).forEach(m=>bond(m,11));g.energy=clamp(g.energy-4);award(g,2,5);break}g.team+=i===0?3:1;bond(others(g)[0],i===0?18:3);bond(others(g)[1],i===0?4:16)
+  if(i===0){g.energy=clamp(g.energy-6);award(g,2,6)}else{award(g,1,7);g.energy=clamp(g.energy+6)}break
+ case 'turn':
+  g.branch=i;g.role=epilogue(g).role;bond(room(g),i?15:8);if(i)award(g,1,8);else g.skill=clamp(g.skill+10);break
+ case 'future':
+  g.dest=i;if(i===0)g.study=12;if(i===1)g.intern=10;if(i===2)award(g,3,7);break
+ }
+ g.pending=null;return true
+}
+function result(g){
+ const [learn,proj,soc,joy]=g.stats
+ if(g.dest===0){
+  let grade=g.gpa*17+g.study*.26-g.failed*1.5+learn*.075+(g.project===0?5:0)+proj*.05
+  return grade>=88?['研究生拟录取','复试讲到'+projects[g.project][0]+'，老师问了几句具体分工。五月查到拟录取，给家里打了个电话。']:grade>=76?['调剂上岸','调剂去了邻省。今天在新生群里找到了同专业的室友。']:['再战一年','这次没考上。跟家里商量过，先回去住，准备冬天再考一次。']
+ }
+ if(g.dest===1){
+  let score=g.intern*.42+proj*.56-g.failed*2+(g.sample?5:0)+soc*.24+g.gpa*3+g.skill*.12+(g.placement?9:0)
+  return score>=93&&g.placement?['实习转正','主管把门禁卡还给你。背面的“实习”贴纸被揭了，边上还留着一点没蹭干净的胶。']:score>=69?['异地入职','面试里聊得最久的是'+projects[g.project][0]+'。入职时间定在七月初，这两天在找房。']:['继续求职','春招最后一次面试没有下文。整理投递记录时，你把'+projects[g.project][0]+'的前后两版都存了下来。']
+ }
+ let field=['赛事工作室','县城小店','声音工作室','自然教育社','小剧场','城市跑团'][g.route]
+ return g.skill+proj*.32+soc*.35+g.energy*.085>=96?[field+'合伙人','手上还有两单没做完。你和'+arc(g).name+'在学校附近合租了一间房，先试三个月。']:['自由接单','毕业前接了一单'+arc(g).club+'的活。这次说好了按次结算，车费另算。']
+}
+function chance(g,e){
+ let avail=[]
+ for(let i=0;i<4;i++)for(let j=0;j<anecdotes[i].length;j++)if(!g.used.includes(10*i+j)){
+  let w=1+g.hours[i]*2+(i===g.gift?3:0)+(i===g.school?2:0)+(g.project>=0&&i===g.project?4:0)+(i===2?g.team:0)
+  for(let s=0;s<w;s++)avail.push(i*10+j)
+ }
+ let key=pick(g,avail),i=Math.floor(key/10);g.used.push(key)
+ ;[e.title,e.text]=anecdotes[i][key%10];e.pic=['library','workshop','stage','gate'][i];e.who=6;award(g,i,3);e.note=axes[i]+' +3'
+}
+function sceneEvent(g){
+ const n=g.n,t=term(g),r=arc(g),p=projects[g.project],M=majors[g.major],a=others(g)[0],b=others(g)[1],A=stories[a.i].name,B=stories[b.i].name
+ let e={n,title:'',text:'',pic:'dorm',who:6}
+ function at(title,text,pic='dorm',who=6,note='',tip=''){Object.assign(e,{title,text,pic,who,note,tip})}
+ function main(j){
+  const x=g.route
+  at(r.club,(j>=8?epilogue(g).tail[j-8]:r.start[j]),rooms[x],x)
+  bond(room(g),g.hours[2]+g.hours[3]<2?0:2)
+  if(x===2&&j===0)e.tip='sound'
+  if(x===3&&j===1)e.tip='bird'
+  if(j===1&&x===1)e.text='小齐'+e.text
+  if(j===1&&x===2)e.text=e.text.replace('你俩','你和陈放')
+  if(j===1&&x===4)e.text=e.text.replace('她分到','唐棠分到')
+  if(j===1&&x===5)e.text='跟吴桐跑步，'+e.text
+  if(j===10&&x===0&&g.branch===1)e.text+='学弟把队服号码发来，想请你拍一张个人照。'
+  if(j===8)e.note=g.role
+ }
+ function major(j){
+  let focus=g.hours[0]+(g.hours[1]*.35)+(g.gift===0?.4:0),level=focus<3||g.energy<24?0:focus>=5.2?2:1
+  let txt=!j||level===1?M[2+j]:majorForks[g.major][j-1][level===0?0:1]
+  at(M[0],txt,['workshop','library','gate','library','workshop','market'][g.major],6)
+  award(g,0,level+1)
+  if(j){e.studyLevel=level;if(level===0)g.energy=clamp(g.energy-3);if(level===2)award(g,1,2)}
+ }
+ function secondary(j){
+  at(p[0],p[3+j],p[1],j%2?a.i:b.i)
+  practical(g,e,j);award(g,g.project,2)
+ }
+ switch(n){
+ case 0:{const homeScene=['家里人赶着回去开店，铺好床就走了。','你把旧电脑接上电。开了一次机，风扇响了一阵就安静了。','外婆打来电话，先问几个人住，再问床有多宽。','爸妈的车停不了太久。你把行李先放在楼下，分了两趟拿。'][g.home];at('报到',g.home===3?homeScene+firstDays[g.gift]:firstDays[g.gift]+homeScene,'dorm',-1);break}
+ case 1:major(0);break
+ case 2:
+  at('周五晚上','这周五没课。吃饭时聊起招新，你打算跟谁去看看？','gate',-1)
+  ask(g,'route',g.mates.map(m=>stories[m.i].invite),g.mates.map(m=>stories[m.i].skill),g.mates.map(m=>m.bond*.25+g.hours[[3,1,2,0,2,3][m.i]]+rng(g)));break
+ case 3:main(0);break
+ case 4:at(schools[g.school][1],'','gate',b.i);firstAutumn(g,e,A,B,a,b);break
+ case 5:
+  at('饭钱',g.cash<119?'聚餐每人二十九。转完钱你算了算，这个月去市里的计划先搁着。':g.hours[2]>=4?'社团散得晚，赶上寝室聚餐时只剩两个菜了。'+A+'让老板再加了碗面。':A+'把聚餐的账发群里了，一人二十九。你把钱转了过去。','market',a.i)
+  if(g.cash<119)g.skipped=true;break
+ case 6:at('期末','','library');break
+ case 7:main(1);break
+ case 8:at('周末安排',g.recentMakeup?'补考结束了。你在班群里往上翻了翻，周末的几个项目还在招人。':'周末有半天没排课。班长把几个还缺人的项目发到了群里。','library',a.i)
+  ask(g,'project',projects.map(p=>p[2]),['做调查','学维修','跑采访'],[g.hours[0],g.hours[1]+1,g.hours[2]+1]);break
+ case 9:secondary(0);break
+ case 10:main(2);break
+ case 11:at('家里',homes[g.home][3],'dorm');break
+ case 12:if(g.hours[0]>=5&&g.energy>40&&g.hours[2]+g.hours[3]>2)at('复习','期末前有同学来问笔记。你把复习提纲发给他，顺手又校了一遍。','library');else freeDay(g,e,0);break
+ case 13:
+  at('暑假',g.skipped?'放假前坐公交去了趟市里。'+A+'带你去旧书店，回来时错过了直达的公交。':g.home===3?'家里的车要后天才到。你把床单洗了，今晚先拿被套垫着睡。':g.shift?'你比室友多留了两天，替值班室把假期的书还完。':B+'的车比你早一班。候车室里你们分了一包饼干，谁也没想起来买水。','gate',b.i);break
+ case 14:main(3);break
+ case 15:major(1);break
+ case 16:if(!visitor(g,e,a,b,n))chance(g,e);break
+ case 17:main(4);break
+ case 18:secondary(1);break
+ case 19:case 20:case 40:
+  at(({fee:'下学期的书',tools:'工具箱',stall:'旧物摊',lamp:'台灯'})[g.problem]||'寝室里','',g.problem==='stall'?'market':'dorm',a.i)
+  byRoom(g,e,a,b);break
+ case 21:main(5);break
+ case 22:freeDay(g,e,1);break
+ case 23:{
+  let gain=[0,2,3,1][a.trait]
+  at('招新',g.energy<39?'你这周没怎么睡够。'+A+'替你守了会儿摊，发消息说“先去吃，别急”。':r.name+'说周末摆摊缺人。'+A+favors[a.i]+'。',rooms[g.route],a.i)
+  bond(a,5);bond(b,5);g.team++;award(g,gain,4);if(g.energy<39)g.energy+=5;break}
+ case 24:main(6);if(g.problem==='fee'&&g.promise===1)e.aside='期中到了。你把借的课本还给了'+B+'，要看的几章拍了照。';break
+ case 25:secondary(2);break
+ case 26:at('等了几分钟','夜市新开了个窗口。前两个人很快端走了饭，轮到你，师傅掀开锅盖说还得等下一锅。','market',b.i,'','median');break
+ case 27:{
+  const clash=Math.abs(a.sleep-b.sleep)===1
+  bond(a,clash?-4:6);bond(b,clash?-4:6)
+  if(!clash)g.team+=2
+  else g.energy=clamp(g.energy-4)
+  at('作息',clash?A+'跟'+B+'为了几点关灯吵了一回。最后约好十一点半，没弄完的去走廊。':A+'和'+B+'这学期老约着去自习。你回寝室，桌上有他俩带回来的绿豆汤。','dorm',b.i)
+  g.clash=clash;break}
+ case 28:main(7);break
+ case 29:if(!visitor(g,e,a,b,n))at('开学',g.clash?B+'把书桌挪到了门边。半夜进出总算不用从别人床底下找拖鞋了。':B+'问你毕业想留本地吗。你俩翻了半天租房软件，最后只收藏了一间。','dorm',b.i);break
+ case 30:freeDay(g,e,2);break
+ case 31:at(r.name,r.ask,rooms[g.route],g.route)
+  ask(g,'turn',r.options,r.ends.map(v=>v.role),[g.skill,g.stats[1]+10]);break
+ case 32:main(8);break
+ case 33:major(2);break
+ case 34:at('寒假',homes[g.home][4],'dorm');break
+ case 35:secondary(3);break
+ case 36:main(9);break
+ case 37:
+  at('简历',g.sample?'老师把你做过的'+p[0]+'材料发了回来，说投简历的时候带上，面试能讲清楚一点。':g.skill>=44?'简历里写了“'+g.role+'”。'+r.name+'看完说，你把那次'+['比赛','去县里','去食堂','巡窗','演出','校园跑'][g.route]+'也写上啊。':g.failed?'试着填了一次网申。到上传成绩单那步，你犹豫了一会儿。':'第一份简历只填了半页。学姐看完，让你把做'+p[0]+'那段也写进去。','library',a.i);break
+ case 38:{
+  let ok=(g.skill>=40||g.team>=5||g.stats[1]>=42)&&g.energy>=16&&g.cash>=70
+  at('暑假安排','班里在统计暑假留校的人。'+(ok?r.name+'想跟你一起接点活，问你七月有没有空。':g.cash<70?'你算了下钱，先不考虑需要垫钱的活儿了。':g.energy<16?'你想少跑几趟，先把手上的事忙完。':'考研的自习室可以预约了，实习群也有了消息。'),'library',g.route)
+  ask(g,'future',['留校复习，准备考研','投实习，赶秋招','和'+r.name+'接活试试'].slice(0,ok?3:2),['学业','项目','垫 70 元'],[g.hours[0]+g.gpa-2,g.hours[1]+2,g.hours[3]+1].slice(0,ok?3:2));break}
+ case 39:chance(g,e);break
+ case 41:
+  g.placement=g.dest===1&&g.stats[1]+g.stats[2]*.42+g.intern*.4+(g.sample?6:0)-g.failed*2>=54
+  at('七月',g.dest===0?(g.hours[0]>=4?'上午在图书馆做题，下午回寝室对答案。周日留出来洗衣服。':'买的题册刚写了十来页。自习室换了座位，你到现在还没去过。'):g.dest===2?'你们接到第一单，约了周四晚上碰面。跑这一趟的钱你先垫了。':g.placement?'实习第一天，跟着带你的同事吃午饭。回来路上你问了问，去年实习生后来留下几个。':'投出去十几份，约到的一场面试也没过。你打算在家把作品整理一下。','gate');break
+ case 42:at('九月',g.dest===0?'九月开始做整套题。前两遍都超了时间。':g.dest===1?(g.placement?'实习结束，组里让你开学后再等通知。你还是去投了几家别的公司。':'秋招面试官翻到'+p[0]+'，问哪一步花得最久。'):'对方把预付款转给了'+r.name+'。你们对过一遍账，把上次垫的钱扣了出来。','library');break
+ case 43:main(10);break
+ case 44:secondary(4);break
+ case 45:if(g.dest===1&&g.cash<100){at('约面试','外地面试要自己出路费。你问能不能先视频聊一轮，对方答应了。');g.intern-=5}else chance(g,e);break
+ case 46:at('十二月',g.dest===0?g.study>=36?'初试考完你没对答案。约了隔壁班一起备考的同学去吃火锅。':'最后一道题没写完。出了考场，你在公交站把手里的准考证对折了又对折。':g.dest===1?g.placement?'实习组的同事问你春天能不能再来两个月。你把论文的时间表发了过去。':'第二轮面试约在下午。你跟室友打了声招呼，借寝室安静半小时。':'这周要交开题报告，客户也在催。你问'+r.name+'能不能先接手两天。','dorm',b.i);break
+ case 47:if(!visitor(g,e,a,b,n))at('元旦前',A+'在群里发了张老家下雪的照片。你们对了下放假日期，约好走之前吃顿饭。','dorm',a.i);break
+ case 48:at('开题','','library');break
+ case 49:at('三月',g.dest===0?'班群有人晒复试通知。你去学院盖了成绩单的章，先把材料备好。':g.dest===1?'春招双选会在体育馆。你带了五份简历，回来时还剩两份。':'三月的单子挤在同一周。你们请了个同学帮忙，按天结钱。','gate');break
+ case 50:main(11);break
+ case 51:major(3);break
+ case 52:g.out=result(g);at(...g.out,'gate',6);break
+ case 53:at('离校前',g.cash<110?'打听了两家快递点的价钱。书实在太重，你又挑出几本送给学弟。':g.guest?B+'忙完了，问你要不要趁天还亮去拍张合照。'+A+'说等我一下，头发刚洗。':g.home===0?'家里问你哪天到。你说还没买票，先把寝室的东西收完。':g.shift?'临走去图书馆结清了工钱。值班老师留了一张借书证做纪念。':'散伙饭订在周六。有人要赶车，临时从晚上改到了中午。','dorm',a.i);break
+ case 54:main(12);break
+ case 55:at('离校',g.mates[0].sleep===0?stories[g.mates[0].i].name+'走得早。你醒来的时候，靠门那张床已经空了。':'宿管来查寝。你从床底下扫出两只笔帽，关窗，把钥匙交了。','grad',-1);break
+ }
+ if(g.retake&&n%7===0){e.before='提前三天回校，'+g.retake+'补考过了。';g.retake='';g.credits+=2;g.energy=clamp(g.energy-7);g.recentMakeup=true}
+ fineCost(g,e)
+ if(n%7===6){settle(g,e);gradeStory(g,e)}
+ return e
+}
+
+function advance(g){
+ if(g.done||g.pending)return false
+ if(g.n===55){g.done=true;return true}
+ const prev=totals(g),had=g.route;g.n++;weekday(g);if(g.n%7!==0)invest(g);if(g.n===20)household(g,g.promise);if(g.n===41&&g.dest===2)transfer(g,-70,'接单垫付')
+ const e=sceneEvent(g);record(g,e,prev,had);g.log.push(e)
+ g.remain=g.minutes*60000/56
+ return true
+}
+function elapse(g,ms){
+ if(g.done||g.paused||g.pending&&!g.auto)return false
+ g.remain-=ms*g.rate
+ if(g.remain>0)return false
+ const rest=g.remain
+ if(g.pending)choose(g,g.pending.best,true)
+ advance(g);g.remain+=rest;return true
+}
+function jump(g){
+ if(g.pending||g.done)return
+ do{advance(g)}while(!g.pending&&!g.done)
+ if(g.pending&&g.auto)g.paused=true
+}
+
+
+;
+// 没有选为主线的室友也有自己的事要忙。三段相隔一年左右。
+const sideThreads=[
+ ['周三新手场','team',
+  '跟队里商量好，周三晚上留给新手玩。你坐在边上看了一局，旁边那位同学一直不敢开麦。',
+  '喊你去机房分队。去年坐你旁边的同学已经当上队长了，还从班里拉来几个新手。',
+  '把周三的场子交给了那位队长。你俩这回也在群里接龙，报晚了，排在替补那一栏。'],
+ ['旧教材','shop',
+  '周末要摆个旧书摊。你理出一摞教材，挑了几本没怎么写过的，托他一块儿卖。',
+  '喊你来书摊搭把手。有个新生拿着课表，一本本问，今年老师还用这版吗？你俩也拿不准。',
+  '问各班学委要来了下学期的书单。你挑出几本旧版的，往封面上贴了张纸条，提醒大家别买错。'],
+ ['家乡话','radio',
+  '想录点家乡话，问你平时在家怎么喊人吃饭。你试了两遍，都觉得腔调有点怪。',
+  '还在收各地的方言。你刚跟家里通完电话，趁口音还没改回来，赶紧录了一遍。',
+  '把这学期的方言节目发给了你。你从头听到尾，挑了自己那几秒发进了家庭群。'],
+ ['南门那排树','gate',
+  '在南门拍树叶，你举了张白纸挡在后头。翻过来拍，背面的叶脉清楚多了。',
+  '要给新生做本认树的小册子。你翻出去年那张照片，提议每种叶子都拍一下正反面。',
+  '给你留了本认树的小册子。你揣着它从南门走回来，宿舍楼下那棵也在里头。'],
+ ['一袋白衬衫','stage',
+  '拉你去戏服间找件合身的白衬衫。一整袋都没尺码，你俩只好一件件往身上比。',
+  '摊开那袋白衬衫，叫你拿卷尺量肩宽。你报个数，唐棠就往领口缝一小块写好尺寸的布。',
+  '托你去戏服间拿十件白衬衫。元旦晚会明天就要彩排了，好在领口都缝了尺寸。'],
+ ['看台上','track',
+  '跑到看台边，托你照看一下队里的包。等你吃完手里那份炒饭，才有人跑完来换你。',
+  '往跑群里发了张轮班表。这周轮到吴桐看包，你路过，挨着坐下看了半场球。',
+  '找你借开学装被子的大袋子。天一冷，队里脱下来的厚外套在看台上堆了两排。']
+]
+const extras=[
+ ['公用那一份','library','大二时你和室友一起找了个办法，几个人分着做。'],
+ ['搭把手','stage','你和另一位室友每年都来搭把手，从大二一直帮到大四。'],
+ ['拿手活','track','你把跟室友学的那项专长练到了满格。'],
+ ['项目满百','gate','这四年，你攒够了 100 点项目经验。']
+]
+const cross=[
+ ['慢放','阿哲从你椅背后探过头来，说你这两枪开早了。你把录像放慢一看，脚还没停，枪就响了。'],
+ ['怎么开价','小齐打电话过去，跟店里说了半天也没说到价钱。你接过手机，先约了个试用的日子。'],
+ ['翻页声','陈放每翻一页稿子，你耳机里就哗啦一声。你把订书钉拆了，几张纸摊开，正好铺满一桌。'],
+ ['施工前','你和叶桥把东边那排窗挨个拍了一遍。等防撞贴贴上去，手里也有张旧照能比一比。'],
+ ['隔着玻璃','你帮唐棠试台词。隔着售票亭的玻璃，唐棠只听清了后半句。你放慢了点，又念了一遍。'],
+ ['不看表','吴桐替你计时，你试着凭感觉跑三圈。头一圈快了十几秒，后两圈倒是跑得差不多。']
+]
+function visitor(g,e,a,b,n){
+ const A=stories[a.i].name,B=stories[b.i].name
+ if(n===16){
+  const chance=.22+(g.project===2?.26:0)+.035*g.hours[2]+(b.trait===2?.12:0)+b.bond/400
+  g.guest=rng(g)<chance
+ }
+ if(!g.guest)return false
+ const x=sideThreads[b.i]
+ const text=B+x[n===16?2:n===29?3:4]
+ e.title=x[0]+(n===16?'':n===29?' · 下回':' · 尾声');e.text=text;e.who=b.i;e.pic=x[1]
+ const gain=[3,6,5,4][a.trait]
+ bond(b,gain);bond(a,2);g.team+=1
+ const help=[
+  ['在群里凑齐了两队人','腾了台机子给新生','在群里提醒你俩补位'],
+  ['给旧书贴好价签','记下了大家问的书名','按课程把书分了堆'],
+  ['关了风扇让你试录','帮你听了一遍录音','把整期节目发进了寝室群'],
+  ['帮你压住了纸角','给叶片照片排了版','去印店取回了小册子'],
+  ['把试过的衬衫另放一边','帮着剪了一叠布条','把衬衫送到了礼堂'],
+  ['替你把包挪到阴凉处','接了下一班','帮着把外套分袋装好']
+ ]
+ e.note=A+help[b.i][n===16?0:n===29?1:2]+' · '+B+'默契 +'+gain
+ return true
+}
+function extraIds(g){
+ return [g.promise===2,g.guest&&g.team>=7,g.skill>=99.99,g.stats[1]>=100].flatMap((x,i)=>x?[i+12]:[])
+}
+function routine(g){
+ const n=g.n,a=arc(g)
+ const goal=g.focus
+ if(goal==null||g.route<0||n%7===0)return
+ // 只有分配到相应方向的两格以上才执行，每次花费额外精力。
+ if(g.hours[goal]<2||g.energy<16)return
+ g.practiced=(g.practiced||0)+1
+ if(goal===3)g.skill=clamp(g.skill+.58)
+ else if(goal===2){bond(room(g),1);award(g,2,.4)}
+ else if(goal===1)award(g,1,.55)
+ else award(g,0,.6)
+ g.energy=clamp(g.energy-.38)
+}
+const focusText=[
+ ['研究地图','剪比赛集锦','约训练赛','练急停瞄准'],
+ ['补统计课','做产品原型','回访店主','练报价'],
+ ['排节目单','剪校园原声','征集来电','练调音'],
+ ['读调查报告','校对巡查表','招志愿者','练观察'],
+ ['拆读剧本','赶制道具','组织读剧','练台词'],
+ ['分析分段','做路线卡','约晨跑','练配速']
+]
+
+const firstDays=[
+ '你刚敲了两下，里面就有人喊：“没锁，直接进！”',
+ '你进了寝室群，数了数，带你上楼的学长也在里头。',
+ '你刚把纸箱放下，对床就递过来一把剪刀。',
+ '门后排着三双拖鞋，你把自己的也摆了过去。'
+]
+// 跟主线室友没凑上时间的日常。每条可单独出现，大一下六月、大二下三月、大三上十月。
+const noTime=[
+ ['阿哲喊你开一局，你明早要考试，只好让他再找个人。','你赶着去上课，阿哲帮你把落在机房的耳机捎了回来。','阿哲发来一段对局录像，你忙着改小组作业，拖到睡前才看了个开头。'],
+ ['你忙着复习，没空陪小齐去挑电脑，只帮他看了眼配置。','小齐叫你出门吃饭，小组讨论还没散，你回了句“别等我了”。','小齐想跟你对一下报价，你下了晚课，才看见手机上有两个未接来电。'],
+ ['你在图书馆背书，陈放替你把周四那班值了。','陈放想找你一起剪音频，你还得赶作业，只来得及听一小段。','你下课赶到广播站，陈放已经收好线了，你俩一块儿去吃了碗面。'],
+ ['早上你去办公室找老师划重点，叶桥替你把那排窗也看了。','你查完窗就得赶去上课，叶桥帮你把早饭带到了教室。','你赶着交报告，叶桥发来的几张照片一直到周末才有空细看。'],
+ ['唐棠约你去看戏，你得复习，票就让给了隔壁寝室的同学。','你急着去开班会，只来得及帮唐棠顺了半页台词。','唐棠来问你能不能搭把手搬桌子，你正在线上做小组汇报，只好摆摆手。'],
+ ['你得留下来背单词，托吴桐把带去教室的跑鞋捎回寝室。','吴桐约你去操场，你还有两页作业要写，跑了一圈就先撤了。','说好跟吴桐一起慢跑，你这边拖了堂，到操场只赶上拉伸。']
+]
+
+;
+// 结余只算住宿和基本饭钱以外，自己可以花的部分。金额与课程均为虚构。
+const classes12=['电路','古代汉语','规划制图','食品化学','离散数学','设计基础']
+const termFee=[44,23,65,32,16,86]
+function available(g){return g.limit-(g.shift?2:0)}
+function setHours(g,arr){
+ g.hours=arr.slice()
+ while(g.hours.reduce((a,b)=>a+b)>available(g))g.hours[g.hours.indexOf(Math.max(...g.hours))]--
+}
+function transfer(g,v,label){
+ if(g.cash+v<0)return false
+ g.cash+=v
+ if(v>0)g.earned+=v;else g.spent-=v
+ g.ledger.push([g.n,label,v,g.cash])
+ return true
+}
+function weekday(g){
+ if(g.n%7===0&&g.n)transfer(g,[29,64,42,34][g.home],'本学期可用生活费')
+ if(g.shift&&g.n%7){
+  transfer(g,32,'校内值班');g.energy=clamp(g.energy-1.25);g.shifts++
+ }
+}
+const semesterExam=[
+ ['考前最后一晚，把同学发的那份提纲又过了一遍。','考完最后一门，回寝室睡了一下午。','进考场之前还在给同桌讲最后一道大题。'],
+ ['出了考场，你问了三个人，最后一题到底要不要写过程。','交了卷，出来正好赶上食堂开饭。','这回提前交了卷。等同学出来，一起去寄行李。'],
+ ['老师让你带着作业去一趟办公室。有两页没交。','最后一门考完，下午没课。','老师把你那份作业留了下来，问能不能给下个班看。'],
+ ['改完最后两页，离截止只剩几分钟。','期末周过得快，转眼就到七月了。','成绩出来了，选修课比你预想的还高。'],
+ ['临放假那两天，老师总算收到了你补的几份报告。','这学期最后一份报告是从火车上发出去的。','课上交的那篇报告改了几处，存着，准备写进简历。'],
+ ['离校前又跑了趟教务办，核对下学期还得补哪些课。','暑假前核了遍学分。','查完分，跟老师聊了会儿下半年的打算。'],
+ ['论文开题退回来一回，放假头几天还得改。','开题过了，老师让你把范围再收一收。','开题答完，老师给你介绍了一个做相近题目的学姐。']
+]
+const makeup=['英语听力','通识选修','专业英语','统计基础','专业选修']
+function gradeStory(g,e){
+ const t=term(g),h=g.examLoad,score=g.past[t]
+ let l=score<2.95?0:score>=3.55?2:1
+ if(t<5&&h<2.2&&score<2.75&&(t===0||t>g.lastMakeup+1)){
+  g.retake=t===0?classes12[g.major]:makeup[t];g.lastMakeup=t;g.failed++;g.credits-=2
+  const notice=['班群里刚有人说出分了。','在车站等车时查了成绩。','考完还觉得能过。','从考场出来，你就有点拿不准。','成绩是晚上出来的。'][t]+g.retake+'没过，得提前返校补考。'
+  if(e.text)e.aside=notice;else e.text=notice
+  e.type='retake'
+ }else if(t===0){
+  e.text=semesterExam[0][l]
+  if(l===2){transfer(g,120,'院系奖学金');e.text+='寒假收到了院里的奖学金。'}
+ }else if(t===6)e.text=semesterExam[t][l]
+ else if(t===5&&g.dest===0&&l===2)e.text+=semesterExam[5][2]
+ e.note='学期绩点 '+score.toFixed(2)+' · '+(g.retake?'待补 2 学分':'累计 '+g.credits+' 学分')
+}
+function firstAutumn(g,e,A,B,a,b){
+ const x=g.hours
+ if(g.shift){
+  e.text='在图书馆值班，每周两次。第一周光是认清书架上的编号就花了好久。';e.pic='library';e.who=6
+ }else if(g.cash<112||x[1]>=5){
+  e.text=['社团要做一块板子。你在工坊的旧料箱里翻了半天，挑出两块尺寸刚好的。','你借来学长的旧书。翻到期中要考的那几篇，页边密密麻麻全是他的字。','校门口那家打图便宜些。你和同组的同学合了个单，第二天一起去取。','第一次做小组报告，你负责把散在群里的照片都插到表格里。','你在机房待到下午。隔壁班来上课了，才抱着电脑回去。','老师要看实物。你把纸样带到打印店，挑了两种厚度各打了一张。'][g.major]
+  e.pic='workshop';award(g,1,2)
+ }else if(x[0]>=5){
+  if(b.sleep===1)e.text=B+'晚上十一点才洗衣服。你躺了会儿睡不着，又起来看了二十分钟书。'
+  else e.text=B+'早上要去图书馆，问要不要帮你占个座。你说一起吧，明天七点四十叫我。'
+  bond(b,4);award(g,0,2);e.pic='library'
+ }else if(x[2]>=4){
+  e.text='晚上又有活动。'+A+'帮你把昨晚晾在外面的衣服收了，白衬衫叠在椅背上。';bond(a,4);g.energy=clamp(g.energy-3)
+ }else e.text=schools[g.school][3]
+}
+function byRoom(g,e,a,b){
+ const A=stories[a.i].name,B=stories[b.i].name
+ if(g.n===19){
+  g.problem=g.cash<112?'fee':g.hours[2]>=4?'stall':g.hours[1]>=4?'tools':'lamp'
+  const variants={
+   fee:[A+'在二手群里找到了下学期的教材。'+B+'说自己有几本可以借给你，不过期中得还。',['和'+A+'拼单','先借'+B+'的书','去资料室借一套'],['花 36 元','期中归还','帮忙值班']],
+   stall:[A+'报了周末的旧物摊。'+B+'不想一早起来守摊，打算直接在群里卖。',['我去守上午','把照片放群里','请隔壁摊帮忙代卖'],['社团 +6','腾出半天','一起分账']],
+   tools:[A+'说买套工具四个人都能用。'+B+'说工坊能借，就是周末不开门。',['凑钱买一套','工作日去借','申请公用工具箱'],['花 45 元','项目 +7','轮流保管']],
+   lamp:[A+'的台灯松了。'+B+'拆开底座看了看，说换颗螺丝就行。有人提议干脆买个新的。',['一起去买盏新的','找颗螺丝试试','修好放到夜读桌'],['分摊 24 元','项目 +7','一起管钥匙']]
+  }
+  const [question,labels,hints]=variants[g.problem]
+  e.text=question
+  if(g.problem==='fee'&&g.cash<36){labels[0]='和'+A+'共用一本';hints[0]='错开用书';g.shareBook=true}
+  let count=g.stats[2]>=21||g.project===1||g.team>=3?3:2
+  ask(g,'room',labels.slice(0,count),hints.slice(0,count),[a.bond+g.hours[2],b.bond+g.hours[1],45+g.hours[2]*2].slice(0,count))
+ }else if(g.n===20){
+  e.text={
+   fee:[g.shareBook?'新书只有一份。你和'+A+'对了下学期的课表，还好上课时间错开了。':'收到书，前几章课后题都让人写过了。','借来的书挺新。你把笔记记在活页纸上，省得还书时擦。','你去资料室帮着换了半天标签，带回来一套旧教材。'],
+   stall:['八点多就有人来问价。那把椅子卖了四十块。','晚上有人来取你那只旧书架。','隔壁把你们的东西摆出来，收摊后分了钱。'],
+   tools:['工具放在门口柜子里，第二天就有隔壁寝室的人过来借。','周五下午赶在工坊关门前借了把钳子。','你和室友在工具箱盖上贴了张借用表。'],
+   lamp:['店里就两种灯。你们挑了能调亮度的那盏。',B+'从抽屉里翻出一颗短螺丝。换上以后灯能立住了。','你们把修好的灯放到楼下长桌，灯底下贴了张纸，写着“用完关一下”。']
+  }[g.problem][g.promise]
+ }else{
+  e.text={
+   fee:[g.shareBook?A+'早上有一场笔试。你把书塞到他的座位里，自己去复印店印了几页。':'学弟来问你收不收旧书。你把上次拼单那套卖给了他。','备考又用到了去年拍的课本。翻到一半少了两页，你去图书馆找了本旧版。','资料室换班，你把借来的书和钥匙一块儿交了回去。'],
+   stall:['上次买椅子的同学问你还有没有小桌板。','你记起二手群还在，顺便把不用的教材挂了上去。','隔壁摊主托你帮忙看一会儿摊，自己去面试。'],
+   tools:['工具箱里少了把钳子。问了一圈，在楼下阿姨那儿找到了。','周末要换椅子轮子，等到周一才借到扳手。','借用表写满了。你和'+A+'把少的两件工具记下来，发给了管理员。'],
+   lamp:['新灯一直放在'+A+'那儿。复习时你常搬个板凳过去蹭光。',B+'拿着小螺丝刀来帮你拧眼镜腿，拧完还用纸巾擦了擦。','晚上回寝室，看见楼下有人开着那盏灯，在给一件外套缝扣子。']
+  }[g.problem][g.promise]
+  if(g.problem==='fee'&&g.promise===0&&!g.shareBook)transfer(g,18,'转卖教材')
+ }
+}
+function household(g,i){
+ if(g.problem==='fee'&&!i&&!g.shareBook)transfer(g,-36,'拼单买书')
+ if(g.problem==='tools'&&!i)transfer(g,-45,'合用工具')
+ if(g.problem==='lamp'&&!i)transfer(g,-24,'合买台灯')
+ if(g.problem==='stall')transfer(g,[40,22,28][i],'二手摊分账')
+ if(g.problem==='fee'&&i===2)g.energy=clamp(g.energy-3)
+}
+function practical(g,e,j){
+ const t=term(g),level=(g.hours[1]+g.stats[1]/(t+1)/5)/2
+ const set=g.project
+ if(j===0){
+  if(set===2&&g.cash<38){e.text='手头钱不够印小报，你和室友先把夜市的手绘地图发到班群。有人问南门那三家炒饭摊在哪一边。';g.digital=true}
+  else if(set!==0)transfer(g,set===1?-12:-38,set===1?'维修耗材':'印第一期小报')
+ }
+ if(j===1&&level<1.8){
+  e.text=['那周你只去了一趟图书馆。最后数出来的空位比同学多一排，原来他把桌上放着书的都排除了。','维修摊排到你值班，正撞上小组汇报。搭档替你顶了半天。','你没赶上晚上的采访。第二天有人留言说，照着小报上写的时间去了，摊子还没来。'][set]
+  g.slow=true
+ }
+ if(j===2&&level>=3.4){
+  e.text=['你给座位表多加了一栏，专记有东西没人的座位。拿新表在二楼试了三天，和同学算的数总算差不多了。','你把维修日改到宿舍区，当场能修好的就不用往返送。头一天来了十几个人。','你在夜市跑了三个下午。凉皮摊的大姐答应让你过去拍她怎么备料，照片够排一整版。'][set]
+  award(g,1,6);g.sample=true
+ }
+ if(j===3&&level<1.6)e.text=['周五交表，今晚才把纸本上的数录完。空着的几天也标出来了。','组里又来了新人。你这阵子只轮到一次登记，叫不齐他们的名字。','排版拖了两周。最后只给大家发了一份黑白的电子合订本。'][set]
+ if(j===4&&g.sample)e.text=['图书馆把你们的座位表要去了。那排放书的空座他们也想再看看。','当初在楼下办的维修日现在每个月都有。新负责人问你那张登记表还留着吗。','小报选了你拍的拌凉皮那张做封面。大姐问能不能多给她一份带回家。'][set]
+ if(j===4&&g.slow&&!g.sample)e.text=['调查收尾，你负责把欠着的巡查记录装订好。','维修摊换届。你把自己记过的那些故障描述发给新同学。','小报交给下一届了。你答应有空帮他们看校样。'][set]
+}
+function freeDay(g,e,k){
+ const m=room(g)
+ if(g.hours[2]+g.hours[3]<=2||g.energy<30){
+  e.text=noTime[g.route][k];e.title=arc(g).club;e.who=m.i;e.pic=rooms[m.i];bond(m,-3);e.note=arc(g).name+'默契 −3'
+ }else if(k===2&&(g.practiced>=5||g.skill>=38)){
+  ;[e.title,e.text]=cross[g.route];e.who=g.route;e.pic=rooms[g.route];g.skill=clamp(g.skill+4)
+ }else chance(g,e)
+}
+function fineCost(g,e){
+ const t=term(g)
+ if(g.n===1)transfer(g,-termFee[g.major],['制图工具','书费','测绘用品','实验服','机房卡','画材'][g.major])
+ if(g.n===5)transfer(g,-29,'聚餐')
+ if(g.n===14&&g.hours[2]+g.hours[3]>=3){
+  if(transfer(g,-54,'社团出行'))bond(room(g),3)
+  else{e.aside='这学期没报社团的周末出行，路费得自己出。';bond(room(g),-3)}
+ }
+ if(g.n===28&&g.cash>=120&&g.hours[1]>=3){transfer(g,-75,'项目材料');award(g,1,4)}
+ if(g.n===29&&g.cash<60&&!g.guest){e.text='月初就快没钱了。'+others(g).map(m=>stories[m.i].name).join('和')+'去市里看展，你在寝室等他俩发照片。';g.energy=clamp(g.energy-3)}
+ 
+
+ if([15,23,33].includes(g.n)){
+  let cost=g.n===23?38:Math.round(termFee[g.major]*.75)
+  if(!transfer(g,-cost,g.n===23?'活动开销':'课程杂费')){
+   g.energy=clamp(g.energy-5);e.aside=g.n===23?'经费不够，晚上一块儿去还借来的东西。':'没舍得再买材料，去隔壁班借了一套。'
+  }
+ }
+ if(g.n===26&&g.cash<95){e.text='这个月不太宽裕，你接了两晚图书馆的临时班。晚饭赶得急，打了份炒饭就走。';e.tip='';transfer(g,84,'临时值班');g.energy=clamp(g.energy-9)}
+ if(g.n===36&&g.route===1&&g.branch===1){transfer(g,150,'交班页分成');transfer(g,-155,'返程车票')}
+ if(g.n===40&&g.dest===0&&g.cash>=80){transfer(g,-80,'复习资料');g.study+=4}
+ if(g.n===42&&g.placement)transfer(g,360,'实习结余')
+ if(g.n===42&&g.dest===2)transfer(g,160,'接单预付')
+
+}
+function totals(g){return [g.credits?Math.round(g.gpa*100)/100:0,Math.round(g.energy),g.cash,Math.round(g.route>=0?g.skill:g.stats[1])]}
+function record(g,e,prev,hadRoute){
+ const now=totals(g)
+ e.diff=now.map((v,i)=>i===0&&!prev[i]||i===3&&hadRoute!==g.route?0:+(v-prev[i]).toFixed(2))
+ e.values=now
+ const receipts=g.ledger.filter(row=>row[0]===g.n&&!['本学期可用生活费','校内值班'].includes(row[1]))
+ if(receipts.length)e.cash=receipts.map(r=>r[1]+' '+(r[2]>0?'+':'−')+Math.abs(r[2])+' 元').join(' · ')
+}
+
+
+;
+/* 七位同学。独立 SVG 图层，外层用 0 0 200 240。 */
+function person(i,mood='happy',gown=false){
+  i=Number.isInteger(i)&&i>=0&&i<7?i:6
+  const k='#202940',w='#fff8e7',p=(d,f='none',s=k,t=2.6)=>'<path d="'+d+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+t+'"/>',
+    flat=(d,c)=>p(d,c,'none'),l=(d,c=k,t=1.8)=>p(d,'none',c,t),
+    e=(x,y,a,b,c,s='none',t=2)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" fill="'+c+'" stroke="'+s+'" stroke-width="'+t+'"/>',
+    g=(tf,art)=>'<g transform="'+tf+'">'+art+'</g>',
+    pair=art=>art+g('translate(200 0) scale(-1 1)',art),
+    star=(x,y,n,c=w)=>g('translate('+x+' '+y+') scale('+n+')',flat('M0 -10 Q1 -1 8 0 Q1 1 0 10 Q-1 1 -8 0 Q-1 -1 0 -10',c))
+  const [skin,shade,blush,hair,light,deep,iris,a,b,c]=[
+    ['#ffdbb7','#f4a17b','#ed8168','#392e45','#705064','#232039','#964d39','#ff644c','#c23e40','#ffa370'],
+    ['#ffdfba','#f3ab76','#f18d62','#513637','#915742','#332335','#815135','#ffbf25','#db752e','#ffdf62'],
+    ['#ffe2c7','#efaa92','#dc7971','#263453','#435582','#19223f','#2a716d','#4bd0c8','#167680','#a3f1da'],
+    ['#ffdfbe','#efac8a','#ed886c','#232e46','#475379','#191f37','#385689','#4d87fa','#2b4aa2','#a1d7ff'],
+    ['#ffe1c7','#f9ab8d','#f7867b','#853c4b','#cc6460','#512941','#a23b4f','#f77da3','#bb4064','#ffbdd1'],
+    ['#e8a26a','#bb5e42','#d86640','#322a35','#69403c','#251e2e','#704024','#31c689','#117669','#a5f185'],
+    ['#ffdab1','#ed9b74','#ed8560','#30334a','#535776','#1e2038','#704632','#ffe4ad','#bd8059','#fff9de']
+  ][i]
+  const think=mood==='thinking',wow=mood==='wow'
+  // 身体与衣领
+  const torso='M4 242 Q6 200 23 187 Q32 179 76 163 L123 162 Q165 176 178 188 Q194 201 196 242 Z'
+  let coat=p(torso,a)+flat('M6 240 Q9 205 22 190 L32 193 Q19 211 23 222 L35 214 L31 240ZM192 240 Q190 203 174 188 Q167 200 173 212 L157 203 L164 229 L142 240Z',b)+
+     l('M31 206 Q37 219 37 240 M170 205 Q165 215 163 240',k,2.2)+flat('M22 193 Q26 187 55 176 L62 182 Q33 187 22 198Z',c)
+  const neck=p('M81 126 L120 125 Q119 157 128 165 L144 174 Q103 220 58 173 Q82 166 81 148 Z',skin)+flat('M82 136 L119 129 L119 153 Q105 166 83 169 L74 168 Q83 163 82 136Z',shade)
+  const tee=p('M63 163 Q94 198 137 161 L122 242 H76Z',w)+l('M66 173 Q99 202 133 173','#dfb890',3)
+  const collar=pair(p('M78 148 Q83 161 100 173 L83 193 L57 169Z',w)+flat('M60 169 L82 190 L89 181 L82 185 Z','#bcc9da'))
+  const hood=pair(
+    p('M79 146 Q50 137 34 151 Q15 170 32 184 L88 216 L99 194 L74 161Z',a)+
+    flat('M78 152 Q45 151 43 162 Q54 160 63 174 L92 205 L97 195Z',b)+
+    flat('M33 177 Q24 161 41 150 Q52 144 68 148 Q38 149 33 177Z',c)+
+    l('M41 166 Q61 171 74 189 M39 185 L74 202',k,1.6)+
+    e(75,199,4,4,b,k)+l('M76 200 Q73 224 75 238',k,6)+l('M76 200 Q73 224 75 238',w,2.7))
+  const tie=p('M90 181 L101 173 L111 181 L105 193 L111 233 H88 L95 193Z',b)+l('M95 193 L105 193 M94 185 L102 188',k,1.5)
+  let top=neck
+  if(i===0||i===6){
+    top+=tee+hood
+    if(i===0) top+=p('M90 198 L100 206 L108 198 L106 242 H93Z',deep)+l('M99 207 L99 240',w,2)+p('M95 204 H104 L103 218 H96Z',w,k,1.7)+
+      p('M123 214 L135 209 L149 213 L146 228 L135 235 L124 228Z',k)+flat('M127 216 L135 222 L145 215 L141 225 L135 229 L130 225Z',w)+pair(l('M20 202 L11 225',w,4))
+    else top+=pair(p('M43 164 Q53 164 61 170 Q47 200 58 243 H33 Q27 193 43 164Z','#293856')+
+      flat('M43 167 Q36 185 36 205 L43 210 Q42 182 52 169Z','#506a96')+
+      l('M55 175 Q45 194 54 240','#7392b3',1.7)+p('M31 211 L54 210 L56 225 H33 Z','#9eabc3',k,2)+
+      l('M37 218 L50 217',k,4))+e(48,192,7,7,'#f55a49',k)+star(48,192,.55)
+  }
+  if(i===1) top+=p('M65 159 L101 216 L135 158Z',w)+collar+pair(p('M63 161 Q81 198 100 214 L100 232 Q68 196 53 166 Z',c)+l('M57 165 Q76 201 100 222',deep,3))+
+    p('M95 224 L105 224 L105 242 H95Z',a,k,1.5)+e(100,233,3.7,3.7,w,k)+
+    g('rotate(-8 139 220)',p('M131 221 V201 Q133 197 138 201 V223 Z',k)+l('M134 203 L134 216',w)+
+    p('M122 215 H154 V242 H122Z',c,k,2)+l('M123 221 H153',b,2)+e(137,231,2.7,2.7,k))
+  if(i===2) top+=tee+pair(p('M76 149 Q59 152 45 161 L55 194 L69 191 L83 241 H97 Q92 187 76 149Z',a)+
+    flat('M73 154 L64 165 L85 223 L91 224Z',b)+l('M50 165 L57 187 L69 184 M71 201 L81 237',c,3))+
+    pair(p('M74 154 Q43 150 46 185 L62 203 L70 195 Q53 178 68 169Z',k)+
+    g('rotate(-20 67 197)',p('M54 185 Q56 178 66 178 L77 179 Q88 187 82 208 Q77 215 61 212 Q53 208 54 185Z',deep)+
+    e(64,195,12,17,'#48567c',k,2.6)+e(64,195,8,12,k)+l('M62 186 Q55 193 62 203',c,2.5)))+
+    p('M115 226 H143 V236 H115Z',w,k,1.7)+l('M119 231 H127',k,2)
+  if(i===3) top+=p('M75 161 L101 190 L124 162 L144 242 H60 Z',b)+collar+tie+
+    pair(p('M60 162 L76 155 L94 242 L69 242 L45 203 L59 194 L41 190 Z',w)+
+    flat('M76 166 L89 231 L70 190Z','#c6d6fc')+l('M59 194 L70 207 M15 221 L26 196',k,1.6))+
+    p('M113 216 H153 V242 H113Z',w,k,2)+p('M127 211 H140 V221 H127Z',k)+e(124,231,5,5,a)+l('M135 230 H147 M135 235 H141',b,2)
+  if(i===4) top+=p('M72 151 Q99 163 127 151 L131 169 L149 181 L129 241 H66 L55 179 L70 167 Z',deep)+
+    l('M74 163 Q93 170 121 163','#815775',2)+
+    pair(p('M64 165 L78 242 H61 L39 195 L46 189 L36 184Z',c)+l('M58 170 L71 236',w,3))+
+    p('M100 190 Q74 168 65 178 L67 200 Q86 201 100 190 Q121 202 132 200 L134 178 Q116 174 100 190Z',b)+
+    p('M95 192 L82 222 L91 219 L95 229 L101 201 L107 229 L112 217 L122 220 L105 191Z',a)+e(100,190,8,9,'#ffd269',k)+star(100,190,.6)
+  if(i===5) top+=pair(p('M68 155 L78 151 Q73 181 99 190 L99 242 H91 L85 204 L59 175Z',b)+
+    p('M34 180 L58 170 L62 180 Q28 185 10 223 Q11 195 34 180Z',w,k,1.6)+l('M53 187 Q26 192 15 232',c,5))+
+    p('M95 190 L105 190 V242 H95Z',k)+p('M96 196 H104 V211 H96Z',w,k,1.6)+l('M123 212 L136 211 L147 199 M127 217 L139 216 L148 206',w,3.5)
+  if(gown){
+    coat=p(torso,'#303852')+pair(flat('M26 188 Q12 201 7 240 H31 L31 213 L39 237 L43 225Z','#1e223c')+l('M32 212 L37 239',k,2.3))
+    top=neck+p('M64 158 L100 227 L137 161Z',w)+collar+tie+pair(p('M66 157 L100 211 V239 L41 175Z',a)+p('M57 162 L100 221 V230 L47 171Z',w,k,1.6)+l('M38 182 L88 239','#697697',3))+e(100,224,5,5,'#ffd16a',k)
+  }
+  // 衣褶的反光和排线
+  coat+='<g opacity=".5">'+pair(l('M24 222 l-6 5 M25 226 l-7 6 M26 230 l-7 6 M27 234 l-5 4',gown?'#747d9d':deep,1.2))+'</g>'
+  if(!gown){
+    if(i===0)top+=pair(l('M39 184 Q56 193 65 202',w,2.8))
+    if(i===1)top+=l('M76 218 L83 225 M76 224 L83 231 M76 230 L83 237',b,1.5)
+    if(i===2)top+=l('M147 178 Q170 186 174 199 M51 176 Q36 179 29 190',w,2)+l('M116 223 h3 m3 0 v-5 m4 5 v-10 m4 10 v-3 m4 3 v-7 m4 7 h3',k,1.8)
+    if(i===3)top+=g('rotate(-10 55 210)',p('M47 198 L60 201 L56 216 L44 212Z',a,k,1.4)+e(52,207,3,3,w))
+    if(i===4)top+=pair(l('M49 191 L52 202 M53 213 L57 225',w,1.8))
+    if(i===6)top+=p('M93 218 H108 V237 L100 233 L93 237 Z','#eb7549',k,1.8)+star(100,226,.58)
+  }
+  // 头面
+  let back='',over='',front='',glasses=''
+  const locks=(d,shine,detail)=>p(d,hair,k,3)+flat(shine,light)+l(detail,deep,2)
+  if(i===2)back+=p('M50 50 Q23 64 34 114 Q35 148 17 155 Q36 161 47 147 L44 160 Q51 163 63 151 L54 168 Q90 159 98 133 Q135 162 154 159 L150 147 Q162 154 179 151 C164 136 177 79 144 49Z',deep)
+  if(i===3)back+=locks('M112 34 Q136 -7 165 17 Q193 35 177 87 Q170 119 186 131 Q173 131 169 120 Q169 137 175 147 Q134 134 143 78 Q148 40 115 48Z','M153 20 Q188 25 174 79 L171 56 L167 71 Q171 30 153 20Z','M166 33 Q175 50 162 82 Q155 111 170 129')+p('M126 19 Q143 16 153 38 L143 44 L119 32 Z',a)
+  if(i===4)back+=locks('M41 59 Q33 81 33 110 C34 143 6 143 28 175 Q32 161 44 163 Q37 177 52 188 Q52 172 78 164 L89 126 L134 154 Q157 169 149 186 Q167 180 169 165 Q177 171 176 178 Q194 161 174 144 Q158 129 162 81 L145 43Z','M38 122 Q31 146 31 153 L45 138 L42 146 L57 131 Z M153 119 Q164 137 163 153 L171 147 L164 138Z','M51 136 Q30 156 30 162 M151 136 Q170 148 164 166')
+  back+=p('M40 97 C21 47 55 15 95 15 C145 12 178 56 155 112 Q134 126 111 134 H87 Q64 127 46 111Z',deep,k,3)
+  let face=pair(p('M56 95 C39 76 29 97 43 113 Q50 121 59 116Z',skin)+flat('M50 99 Q41 91 42 103 L47 106 Q49 116 55 111Z',shade)+l('M43 100 Q45 97 50 104 L48 107',k,1.6))
+  const jaw=[
+    'C48 116 54 122 82 143 Q96 151 107 149 Q144 136 151 109',
+    'Q45 118 67 136 Q97 156 121 141 Q148 126 151 109',
+    'C48 111 56 123 84 143 Q99 156 114 145 Q145 122 151 109',
+    'Q48 116 71 132 L88 144 Q101 153 111 146 Q144 127 151 109',
+    'Q47 121 76 137 L91 146 Q99 151 110 146 Q142 131 151 109',
+    'Q47 121 64 133 L85 147 Q97 152 111 148 L135 132 Q148 123 151 109',
+    'Q47 119 68 134 Q97 160 125 137 Q147 122 151 109'
+  ][i]
+  face+=p('M48 76 '+jaw+' L153 63 Q117 26 54 48Z',skin,k,3)+
+    flat('M50 78 L61 102 L60 88 L77 80 L69 79 L100 65 L99 75 L126 65 L139 88 L140 80 Q152 110 130 134 Q149 120 151 97 L150 56 L65 38Z',shade)+
+    flat('M52 100 Q58 129 94 146 Q62 135 56 118Z',shade)
+  function eye(right){
+    const x=right?122:75,open=(wow?1.18:think ? .88:1)*[1,.92,.82,1.06,1.12,.88,1.03][i],y=92+(right?-1:0)
+    const wink=(i===0||i===4)&&right&&!think&&!wow
+    const dx=think?4:wow?0:[-2,2,-2,1,-1,-1,-1][i]
+    const dy=think?-2:0
+    let art=e(x,108,11,3.9,shade)+l('M'+(x-5)+' 106 l-2 4 m7 -4 l-2 4 m7 -4 l-2 4',blush,1.4)
+    let lid=flat('M-13 4 Q-10 -12 4 -9 Q12 -7 12 4 Q3 12 -13 4Z','#fffaf0')+
+      e(dx,dy,7.9,9.6,k)+flat('M'+(dx-6)+' '+(dy+2)+'q6 4 12 0 q-5 11 -12 0Z',iris)+e(dx-3,dy-4,2.9,2.4,'white')+e(dx+3,dy+4,1.3,1.4,w)
+      +l('M-13 0 Q-10 -11 1 -10 Q10 -10 13 -2',deep,i===4||i===3?3.8:3)+l('M-7 8 Q-3 10 2 10',k,1.5)
+    if(wink) lid=l('M-12 3 Q-2 -8 11 -2 L15 -4',k,3.5)+l('M-11 3 L6 5',k,1.5)
+    if(i===4||i===3) lid+=l(right?'M9 -7 L15 -10':'M-10 -6 L-15 -9',deep,2.6)
+    if(i===1&&!think&&!wow)lid=l('M-11 2 Q-2 -11 10 1',k,3.7)
+    const browY=wow?69:think?(right?78:71):[77,75,75,76,74,76,75][i]
+    const tilt=think?-13:wow?8:[-15,5,-5,-4,7,-12,5][i]
+    const canthus=[-7,3,7,-8,-5,-7,4][i]
+    art+=g('translate('+x+' '+y+') rotate('+(right?canthus:-canthus)+') scale(1 '+open+')',lid)+
+      g('translate('+x+' '+browY+') rotate('+(right?tilt:-tilt)+')',l('M-12 0 Q-4 -5 10 -1',hair,i===5?5:3.7))
+    return art
+  }
+  face+=eye(false)+eye(true)+l('M97 102 L94 107 L98 109','#994d46',1.7)+l('M99 114 L101 114',shade,1.5)
+  const smile=[
+    p('M83 118 Q96 122 115 114 Q111 133 97 132 Q87 131 83 118Z',w,k,2)+flat('M90 126 L111 121 Q102 136 90 126Z','#e46c63'),
+    l('M84 119 Q94 130 112 116 M110 115 L115 117',k,2.4),
+    l('M88 120 Q98 124 109 117',k,2.2),
+    p('M86 118 Q99 121 112 116 Q104 137 86 118Z',w,k,2),
+    p('M85 117 Q99 121 114 115 Q100 144 85 117Z',deep,k,2)+flat('M93 126 Q100 121 107 125 Q100 133 93 126Z','#ff8681'),
+    p('M81 117 Q98 124 115 114 Q100 141 81 117Z',w,k,2.3),
+    l('M85 118 Q98 130 111 117',k,2.3)+l('M97 129 L101 128',shade,2.3)
+  ]
+  const oo=[8,5,4,6,8,7,6][i],h=[9,5,6,7,10,6,8][i]
+  face+=wow?e(99,123,oo,h,'#853c40',k)+e(99,123+h*.54,oo*.62,h*.26,'#ff9082'):think?g('rotate('+[-8,4,12,-9,4,5,0][i]+' 99 120)',l('M89 122 Q94 119 99 121 L105 121',k,2.5)):smile[i]
+  if(i===5||i===6)face+=pair(e(69,104,1.4,1.3,'#b66144')+e(77,109,1.4,1.3,'#b66144')+e(84,105,1.2,1.2,'#b66144'))
+  if(i===1)glasses=pair(e(74,94,20,18,'none',k,3)+l('M54 89 L44 87',k,3)+l('M60 89 L65 83 M61 94 L69 84','white',2.5))+l('M94 93 Q99 88 106 93',k,3)
+  if(i===0){
+    over+=locks('M43 91 L26 76 L34 70 L17 56 L37 55 L25 32 L47 36 Q46 25 38 18 Q65 15 76 23 Q85 8 104 7 L99 18 Q124 10 145 16 L139 24 Q166 23 175 43 L160 47 L180 66 L164 70 L168 81 L148 98 L134 57 L110 76 L114 57 Q84 76 64 75 L77 58 L59 66 L52 96Z',
+      'M34 46 L57 48 L49 38 L82 42 L72 31 L104 35 L100 27 L130 32 L117 35 L152 40 L136 47 L108 40 L115 46 L78 43 L85 49 L49 52Z','M52 52 L66 52 L58 60 M93 40 L78 57 M132 42 L118 55 M141 46 L150 67')
+    if(!gown)over+=l('M35 92 C20 -11 181 -16 165 95',k,13)+l('M35 89 C23 -8 178 -11 165 92',a,6)+pair(p('M27 79 Q34 75 47 78 Q56 85 50 116 Q43 123 29 118 Q19 114 22 92 Z',deep)+e(32,98,13,19,a,k,3)+e(32,98,8,12,b,k)+flat('M29 102 L34 89 L33 97 H37 L29 109 L32 102 Z',w))+l('M33 109 Q33 135 72 133',k,4)+p('M66 129 L79 128 L80 136 L66 137Z',a,k,2.5)
+  }
+  if(i===1)over+=locks('M47 93 Q29 81 32 58 Q28 54 26 44 Q38 46 43 36 Q56 12 88 19 C115 -4 151 9 152 28 Q179 38 161 83 L150 98 L140 63 Q111 68 89 45 Q83 63 55 68 L52 97Z',
+    'M43 50 Q48 30 83 29 L73 36 L85 35 Q65 47 44 52Z M92 26 Q116 11 137 26 L123 25 L142 37 Q115 38 92 26Z','M43 62 Q64 59 82 44 M97 37 Q114 57 143 54 M105 27 Q138 50 155 42 M150 63 L153 77')
+  if(i===2)over+=locks('M44 106 Q20 96 34 61 C22 45 59 4 102 17 Q142 7 163 47 Q174 72 155 111 L148 119 L138 67 Q128 81 107 84 L117 66 Q103 77 80 80 Q100 65 95 53 Q76 77 54 76 L52 115Z',
+    'M40 57 Q45 34 77 30 L67 38 L92 28 L87 37 L112 28 L103 39 L134 34 L128 41 L152 44 Q134 44 108 48 L116 39 L88 48 L94 43 L63 50 L70 43Z','M47 58 L44 86 M71 58 L58 72 M110 48 Q109 60 99 68 M135 47 Q137 65 119 75')+e(149,116,3.3,3.3,'#ffe688',k,1.6)+e(147,106,1.6,1.6,w)
+  if(i===3)over+=locks('M47 92 Q26 70 38 44 Q56 5 111 16 Q150 9 166 56 L151 94 L146 117 L138 76 Q112 69 103 46 Q90 68 55 73 L51 120Z',
+    'M43 56 Q55 31 85 29 L80 37 L102 27 L100 35 Q76 49 64 48 L68 41Z M112 26 Q140 24 153 49 L137 40 L139 49 Q125 44 112 26Z','M96 41 Q81 56 62 61 M116 42 Q128 57 146 62 M48 64 L48 96')+p('M129 62 L149 49 Q155 50 154 55 L135 68 Q129 68 129 62Z',c,k,2)+l('M143 69 L153 62',w,3)
+  if(i===4)over+=locks('M43 104 Q26 81 33 50 Q44 11 99 17 Q125 4 152 30 Q174 55 155 104 Q161 126 147 143 Q154 124 141 99 L138 73 Q104 71 100 46 Q94 68 59 71 Q48 95 58 115 Q60 132 48 143 Q55 131 43 104Z',
+    'M41 60 Q45 33 79 30 L71 37 L95 29 Q74 50 61 50 L66 42Z M104 31 Q129 15 150 41 L139 37 L149 54 Q126 42 104 31Z','M86 50 Q64 66 53 64 M111 44 Q125 65 141 61 M151 65 Q148 83 153 100')+
+    p('M50 49 Q22 44 25 19 Q51 14 53 43 Q66 16 82 18 Q88 42 58 49Z',a)+e(53,46,6,6,b,k)+star(42,116,1.2,'#ffdc62')+star(135,46,.8,'#fff0ae')
+  if(i===5)over+=locks('M45 92 L35 78 L38 64 L29 49 L43 47 L36 33 L54 31 L57 17 L73 20 L82 9 L96 16 L110 7 L119 17 L137 13 L141 24 L156 25 L157 38 L170 48 L161 57 L165 72 L152 93 L141 75 L137 54 L60 52 L54 88Z',
+    'M45 40 L66 36 L63 28 L83 32 L79 22 L104 29 L105 21 L125 31 L126 24 L147 39 L112 35 L118 40 L75 37 L79 44Z','M56 47 L62 43 M73 43 L80 48 M126 41 L136 47')+
+    p('M39 53 Q100 38 161 52 L162 71 Q98 58 38 72Z',a)+l('M41 58 Q99 44 159 57',w,4)+flat('M115 50 L125 51 L118 65 L108 64Z M129 52 L134 53 L127 65 L122 65Z',w)
+  if(i===6)over+=locks('M47 97 L34 83 L37 73 Q20 65 22 47 L38 51 Q31 30 57 23 Q74 15 83 21 Q93 4 117 7 L111 16 Q145 11 154 35 Q170 38 173 60 L164 58 Q165 79 151 93 L142 82 Q142 65 131 60 L124 71 L108 53 Q105 68 83 75 L88 59 Q69 76 56 75 L53 99Z',
+    'M38 50 Q47 32 75 34 L64 42 L93 32 L87 41 L109 31 L110 39 L138 34 L135 41 L154 49 L121 44 L124 50 L102 41 L82 50 L82 46 L54 55 L61 46Z','M43 62 L53 61 M79 51 Q69 65 59 70 M98 48 L95 58 M121 48 L127 58 M141 55 L150 69')
+  if(gown)front=p('M42 33 L158 32 L155 64 Q100 44 46 64Z','#354263')+p('M14 33 L96 4 L185 28 L102 51Z','#262d49')+flat('M29 32 L96 8 L147 22 L94 16Z','#54618a')+l('M99 28 L164 36 L163 75',k,5)+l('M99 28 L164 36 L163 75','#ffe18e',2.7)+p('M163 73 Q169 78 171 100 L157 100 Q156 80 163 73Z','#ffb740',k,2)+e(163,74,4,5,'#ffdf66',k,2)+e(100,28,5,3,'#f4be55',k,1.7)
+  if(gown){
+    back=g('translate(0 23) scale(1 .84)',back)
+    over=g('translate(0 17) scale(1 .81)',over)
+  }
+  const head=back+face+glasses+over+front
+  const tilt=gown?[1,-3,-2,1,3,0,1][i]:think?[-4,2,-6,3,-6,1,-4][i]:wow?[1,3,-2,4,-3,3,-2][i]:[-4,3,-3,2,5,-3,1][i]
+  const tf='rotate('+tilt+' 100 100)'+(gown?' translate(8 9) scale(.92 .94)':'')
+  let art=g('scale(1 .986)',coat+top+g(tf,head))
+  if([1,3,5].includes(i))art=g('translate(200 0) scale(-1 1)',art)
+  return '<g stroke-linejoin="round" stroke-linecap="round">'+art+'</g>'
+}
+
+;
+/* Original 800 × 400 backgrounds. All coordinates are local, so multiple
+   scenes can coexist in a gallery or be serialized into the poster. */
+function backdrop(key) {
+  const ink='#202940', cloud='#fffdf2', cream='#fff7e4', yellow='#ffce53', red='#ff633f', teal='#23ac98', blue='#76cef4';
+  const dusk=key==='grad', TW='#475b83', lit=dusk?'#ffdf9d':cream;
+  const R=(x,y,w,h,f,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+f+'"/>',
+    C=(x,y,r,f)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'"/>',
+    P=(d,f)=>'<path d="'+d+'" fill="'+f+'"/>',
+    L=(d,s=ink,w=3,a='')=>'<path d="'+d+'" stroke="'+s+'" stroke-width="'+w+'" fill="none" stroke-linecap="round" stroke-linejoin="round" '+a+'/>',
+    G=(tf,s,op=1)=>'<g'+(tf?' transform="'+tf+'"':'')+(op===1?'':' opacity="'+op+'"')+'>'+s+'</g>',
+    loc=(x,y,k,s,o=1)=>G('translate('+x+' '+y+') scale('+k+')',s,o),
+    times=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join(''),
+    base=f=>R(0,0,800,400,f),
+    sign=(x,y,t,n,f)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-family="system-ui,sans-serif" font-size="'+n+'" font-weight="900" fill="'+f+'">'+t+'</text>',
+    star=(x,y,k,f=cloud)=>loc(x,y,k,P('M0 -15 Q2 -2 11 0 Q2 2 0 15 Q-2 2 -11 0 Q-2 -2 0 -15Z',f));
+  function puff(x,y,k) {
+    return loc(x,y,k,P('M-141 0Q-116 -9 -99 -8Q-94 -27 -68 -24Q-69 -59 -37 -54C-23 -99 30 -97 42 -72Q78 -77 84 -40Q112 -42 119 -15L144 -13L137 -8L177 -2Q87 3 -2 1L-42 4Z',dusk?'#ffe3ac':cloud)
+    +P('M-90 -3Q-60 -8 -46 -21Q-18 -14 -14 -32Q-11 -20 6 -24Q34 -44 56 -19Q88 -29 87 -12L128 -3L69 4L-22 1Z',dusk?'#f7a187':'#dff3fa')
+    +P('M-100 7L10 10L-21 14Z M57 8l106 7L143 8Z',lit));
+  }
+  function day(){
+    return base(dusk?'#6c78bd':blue)
+    +times(24,i=>R(0,9*i,800,219-9*i,dusk?'#ff96850d':'#f6fff00d'))
+    +R(0,219,800,181,dusk?'#ffb183':'#c9f3f4')
+    +(dusk?C(241,140,88,'#fff3b033')+C(241,140,72,'#fff3b045')+C(241,140,56,'#fff3b0')+times(9,i=>star(50+i*91,15+i*31%60,.36)):P('M97 78L295 14L209 46Z M448 96L780 12L560 72Z M215 80L312 56L281 67Z','#e5fbff'))
+    +puff(87,144,1.3)+puff(620,114,1.13)+puff(236,181,.6)+puff(744,175,.73)
+    +P(times(17,i=>'M'+i*49+' '+(187+i*31%45)+'h8v-7h28v7h12v123h-48Z'),dusk?'#a07696':'#8bccde')
+    +P(times(17,i=>'M'+(i*49+5)+' '+(193+i*31%45)+'h36v5h-36Zm0 14h36v5h-36Zm0 14h36v5h-36Z'),dusk?'#ffcb97':'#c9f3f4')
+    +times(4,i=>loc([250,271,544,563][i],[84,66,145,128][i],[1,.58,.68,.93][i],L('M-12 -5Q-3 -6 0 0Q4 -9 14 -10',TW,2.9)));
+  }
+  function tree(x,y,k){
+    const [dark,mid,hi,sun]=dusk?['#434970','#805978','#ba7775','#ffbe70']:['#17677a','#229780','#62bc79','#d7df69'];
+    return loc(x,y,k,P('M-6 190L-5 82L-26 46L-3 69L7 0L6 95L54 39L9 109L7 190Z',dark)
+      +P('M0 178L0 97L5 84L4 171Z',mid)
+      +P('M-16 69Q-39 87 -56 67Q-85 67 -86 36Q-102 1 -64 -19C-60 -43 -42 -46 -35 -46C-6 -90 34 -51 37 -42Q63 -52 73 -19Q115 0 80 34Q82 53 60 49Q57 73 22 63Q7 78 -16 69',dark)
+      +P('M-80 42Q-97 6 -73 -2Q-75 -20 -53 -26Q-47 -54 -30 -45Q-4 -85 23 -50Q48 -55 53 -36Q79 -32 79 -11Q103 21 70 23Q53 12 39 38Q21 26 -6 55Q-23 34 -36 54Q-57 29 -80 42Z',mid)
+      +P('M-99 10Q-89 -25 -67 -17Q-72 -29 -52 -36Q-43 -55 -28 -51Q0 -84 19 -56Q44 -64 46 -41Q64 -50 69 -28Q50 -11 26 -23Q1 8 -7 0Q-37 11 -45 -1Q-60 13 -75 6Z',hi)
+      +P('M-78 -22L-50 -44L-39 -41L-28 -60L-20 -53Q-10 -78 13 -63L-2 -53L25 -58L9 -42L-21 -38L-31 -24L-48 -28L-49 -20Z',sun)
+      +P(times(20,i=>'M'+((i*71+x)%172-94)+' '+((i*i*23+y)%91-46)+(i%2?'q6 -10 13 -7q-4 7 -13 7':'q2 -6 8 -5q-4 6 -8 5')),hi)
+      +P(times(9,i=>'M'+((i*73+x)%137-81)+' '+((i*43+y)%63-48)+'q3 -8 11 -7q-2 7 -11 7'),sun)
+      +L('M0 92L-5 58L-37 21M-5 58L9 30M-2 75L26 50L54 30',dark,5));
+  }
+  function campus() {
+    const wall=dusk?'#cf775d':'#f47e55', shade=dusk?'#8d5361':'#b95046',glass=dusk?'#424469':'#437b96',gleam=dusk?yellow:'#92dadd';
+    const wing=R(403,185,317,131,wall)+P('M403 187L433 156H686L732 187Z',shade)
+    +P('M403 181L437 156H674L702 181Z',red)+L(times(14,i=>'M'+(440+i*17)+' 157l-9 22'),'#ffb683',2)
+    +R(407,183,325,9,lit)+R(408,192,316,7,shade)
+    +times(6,i=>loc(455+i*43,208,1,R(0,0,30,97,lit)+times(2,j=>loc(3,j*48+3,1,R(0,0,24,34,glass)+P('M0 17L22 1H24V14L0 34Z',gleam)+L('M12 0v34M0 10h24',lit,2)))))
+    +R(432,303,305,20,lit);
+    const tower=R(340,89,121,212,shade)+R(342,91,99,203,wall)+R(346,88,9,176,lit)+R(429,88,9,176,lit)
+      +P('M323 91Q358 81 374 54H422Q443 81 474 91L459 103H337Z',shade)
+      +P('M318 87Q359 79 374 51H419Q429 73 450 87Z',red)
+      +P('M323 86Q353 81 374 51H413L393 57L390 70L384 61L355 86Z','#ffad67')
+      +L('M320 86Q382 94 473 87M373 52H423',lit,5)
+      +L('M399 50V6',shade,3)+C(399,6,3,yellow)
+      +P('M401 8C420 3 425 18 445 9L440 20L449 28Q428 35 419 28L401 27Z','#ff4938')
+      +R(332,93,134,7,lit)+R(337,100,125,6,shade)
+      +R(334,174,133,10,lit)+R(341,184,120,7,shade)
+      +C(392,140,34,shade)+C(392,138,32,lit)+C(392,138,28,ink)+C(392,138,25,'#fffbdd')
+      +times(12,i=>G('rotate('+i*30+' 392 138)',R(391,115,2,i%3?3:5,ink)))
+      +L('M381 130L392 138L405 125',ink,3.5)+C(392,138,3,red)
+      +times(3,i=>loc(363+i*22,198,1,R(0,0,14,50,lit,7)+R(3,3,8,44,glass,4)))
+      +P('M317 232L392 205L480 232V241H317Z',shade)
+      +P('M310 233L393 200L489 233H310Z',lit)+P('M339 228L393 207L459 228Z',wall)
+      +R(316,235,168,70,glass)+R(309,232,181,11,lit)+R(318,243,164,6,shade)
+      +times(6,i=>R(323+28*i,244,12,64,lit)+R(321+i*28,246,16,5,lit))
+      +times(4,i=>R(308-i*7,304+6*i,183+i*14,6,i%2?shade:lit));
+    const lamp=R(-4,-82,8,93,ink,3)+R(-9,0,18,13,ink,3)+R(-7,-84,14,9,ink,4)
+      +C(0,-98,15,ink)+C(0,-98,13,cream)+C(-3,-101,7,dusk?yellow:cloud)
+      +(dusk?C(0,-98,23,'#ffd87344')+C(0,-98,34,'#ffcd501f'):'');
+    return day()+R(0,282,800,118,dusk?'#686592':'#b7e589')
+      +wing+G('translate(800 0) scale(-1 1)',wing)+tower
+      +P('M275 323H523L782 400H30Z',lit)+P('M294 327H492L651 400H124Z',dusk?'#ed9b7e':'#ffd69b')
+      +times(4,i=>R(275-i*55,333+i*i*6,250+i*110,2,lit))
+      +P('M69 317Q141 291 268 322L206 336L386 351L221 350L311 367L134 359ZM522 343L760 300L800 380L504 364L576 353Z','#44366533')
+      +tree(201,212,.62)+tree(554,238,.5)+tree(614,180,.88)+tree(85,165,1.1)+tree(715,152,1.2)
+      +loc(245,327,.84,lamp)+loc(549,324,.84,lamp)
+      +tree(7,20,1.07)+tree(783,7,1.44)
+      +tree(75,385,1.38)+tree(694,390,1.6)
+      +P('M0 0H121Q93 13 77 11L89 25L55 21Q49 47 25 52L35 30L0 45ZM800 0H639L673 11L663 24L704 14L699 31L727 21L747 43L753 21L800 28Z',dusk?'#d48075':'#96d465')
+      +star(129,32,.88,lit)+star(152,17,.38,lit)+star(564,35,.79,lit)+star(642,77,.48,lit)
+      +times(10,i=>loc(27+i*79,34+i*47%261,1,G('rotate('+i*71+')',P('M-10 5Q-3 -8 13 -6Q9 5 -10 5',i%3?yellow:teal))))
+      +(dusk?times(3,i=>loc([153,305,535][i],[93,50,72][i],[1,.68,1.28][i],G('rotate('+[16,-20,-11][i]+')',P('M-20 -1V14Q3 4 20 14V-1Z',TW)+P('M0 -17L40 -3L0 7L-40 -5Z',ink)+L('M0 -4L33 -2V20',yellow,2)+R(30,16,6,12,yellow,2)))):L('M58 153Q70 48 152 72T129 112Q40 107 225 43',cloud,2,'stroke-dasharray="7 8"')+G('translate(236 37) rotate(-20)',P('M-37 -16L46 -2L-22 15L-9 0Z',cloud)+P('M-9 0L46 -2L-14 6L-21 16Z','#4d96bf')+P('M-13 7L46 -2L-6 20Z',lit)));
+  }
+  function volumes(x,y,n,k=1,seed=0){
+    return loc(x,y,k,times(n,i=>{
+      let h=36+(i*23+seed*11+i*seed)%29,c=(i*4+seed*3)%7;
+      return R(i*14,-h,13,h,[teal,'#377099',yellow,cream,'#e58558','#8e6783','#6fb8b3'][c],1)
+        +R(i*14+2,-h+6,9,7,c===3?red:cream)+R(i*14+2,-6,9,2,cream);
+    }));
+  }
+  function windowLight() {
+    return day()+tree(153,216,1)+tree(443,149,1.35)+R(0,0,44,400,cream)
+      +R(452,0,348,400,'#f4d4a5')+R(447,0,15,400,cream)
+      +R(35,45,422,10,cream)+R(35,226,422,35,cream)
+      +R(181,0,14,230,cream)+R(318,0,12,230,cream)
+      +R(193,0,3,224,'#95b8ba')+P('M63 226L175 0H242L133 226ZM160 226L275 0H289L186 226Z','#ffffff50')
+      +G('',P('M0 0H171Q152 102 94 171L131 258L0 282Z','#54bee1')
+      +P('M0 0H51Q42 102 73 171L61 271L0 287ZM91 0Q97 110 72 171Q123 114 146 0Z','#298cad')
+      +L('M26 0Q25 136 64 171L35 264M120 0Q115 98 84 171L110 254','#81dcdf',7)+R(35,158,65,16,yellow,6));
+  }
+  function desk(f='#e99d69'){
+    return R(0,258,800,142,f)+P('M42 258L0 313V352L204 258H337L108 400H370L548 258Z','#fff3bd55')
+    +times(4,i=>L('M0 '+(267+i*i*11)+'h800','#6134612a',2));
+  }
+  function plant(x,y,k){
+    return loc(x,y,k,P('M0 -25Q-57 -23 -52 -70Q-23 -66 -9 -48Q-31 -87 5 -107Q23 -84 14 -59Q24 -79 51 -80Q57 -26 0 -25',teal)
+      +P('M-3 -32Q-45 -40 -36 -77Q-6 -79 0 -40Q13 -69 50 -51Q47 -20 -3 -32Z','#83c864')
+      +L('M0 -29L-28 -62M0 -26L30 -44M0 -34L4 -90','#347b68',3)
+      +P('M-28 -40L-22 0H20L29 -40Z',red)+R(-32,-44,65,10,'#ffa161',3)+R(-16,-30,6,22,'#ffd388',3));
+  }
+  function mug(x,y,k,f) {
+    return loc(x,y,k,L('M19 -49C60 -54 60 -12 20 -15',f,10)
+      +R(-31,-58,62,58,f,8)+R(-23,-54,8,36,cloud,4)+star(5,-28,.9,yellow));
+  }
+  function notes(x,y,k=1) {
+    return loc(x,y,k,P('M-106 -52L96 -53L138 16L-131 27Z','#75415e55')
+      +P('M-96 -55L87 -55L131 11L-128 22Z',teal)
+      +P('M-97 -54Q-56 -66 -1 -56Q36 -70 85 -58L125 5Q38 -2 4 11Q-38 0 -123 14Z',cloud)
+      +L('M-1 -56L4 11','#b5cad0',4)
+      +times(5,i=>L('M'+(-89-i*4)+' '+(-46+i*11)+'q34 -7 73 -2M15 '+(-46+i*11)+'q38 -6 '+(55+i*6)+' -2',i===0?red:'#99b4bc',3))
+      +L('M37 -2L100 -26',ink,7)+L('M94 -24L108 -29',yellow,7));
+  }
+  function dorm(){
+    const bed=R(493,0,307,400,'#467993')+R(483,50,324,65,'#5ec3bc',15)+R(494,47,271,28,'#b4ebcb',11)
+      +R(649,15,131,43,cream,14)+R(456,94,350,26,'#ffc17b')+R(461,119,340,12,'#8b5451')
+      +R(473,0,20,400,'#367589')+R(491,0,8,400,'#7dcbd0')
+      +times(2,i=>R(560+i*97,0,13,400,cream,4))+times(7,i=>R(568,28+i*55,95,10,cream,5))
+      +R(666,214,123,94,'#ffdf92',12)+R(680,226,89,9,'#c9784c',4)
+      +R(684,243,78,9,'#c9784c',4)+R(716,135,66,50,lit)+sign(749,170,'404',26,TW);
+    const fan=loc(260,157,1,R(-13,52,26,85,'#237582')+R(-6,48,16,80,'#7bd8c4')
+      +P('M-45 118Q-30 107 25 112Q47 113 55 134H-57Z','#218d8a')
+      +R(-55,126,108,6,'#85d8ac',3)
+      +times(3,i=>R(-30+i*13,116,10,6,i?lit:red,3))
+      +C(0,0,86,ink)+C(0,0,83,teal)+C(0,0,78,'#fffbdf')
+      +times(3,i=>G('rotate('+120*i+')',P('M-11 -8C-47 -65 -8 -80 30 -62Q63 -37 10 -6Z','#48c5b6')+P('M0 -65Q64 -64 10 -17Q34 -57 0 -65Z','#219790')))
+      +times(10,i=>G('rotate('+18*i+')',L('M0 -78V78','#287282',1.6)))
+      +C(0,0,22,'#247a88')+C(0,0,18,lit)+C(0,0,9,yellow));
+    return windowLight()+bed+desk()+R(465,122,28,278,'#2a6583')
+      +loc(571,308,1,G('rotate(-7)',R(0,0,184,143,'#376389',21)
+      +R(8,7,168,130,'#57c8c3',19)+R(58,-10,68,12,ink,4)
+      +times(5,i=>R(20+i*32,25,13,100,'#349a9f',7))
+      +G('translate(87 41) rotate(17)',R(0,0,66,52,cream,6)+R(4,4,58,44,yellow,4)+star(34,27,1.21))))
+      +P('M25 284H167L230 303H46ZM207 283L310 277L373 297L248 300Z','#6334613d')
+      +volumes(28,292,6,1.3)
+      +L('M125 0Q295 96 471 25',TW,3)
+      +times(3,i=>loc(312+i*53,47-i*i*4.6,1,G('rotate('+[12,-9,4][i]+')',R(-21,-3,42,51,cloud)+R(-17,2,34,33,[blue,red,yellow][i])+C(5,10,5,lit)+P('M-17 34L-6 15L11 29L17 20V35Z',TW)+R(-3,-9,7,14,teal))))
+      +plant(428,256,.87)+fan+notes(228,365,.94)+mug(384,350,.97,red)
+      +L('M156 173Q150 144 163 119M143 153Q143 141 147 132M365 139Q370 162 362 188',cream,3)
+      +loc(67,361,1.1,C(0,0,56,TW)+C(0,0,52,'#e87936')
+      +L('M-50 -16Q-5 9 50 10M-20 49Q0 -9 12 -50M-44 29Q-9 3 -16 -47M23 45Q-2 11 45 -21',TW,4));
+  }
+  function library(){
+    const shelf=R(0,0,196,330,'#744759')
+    +times(4,i=>volumes(3,68+i*72,13,1,i)+R(0,68+i*72,190,8,'#bd7252'))+R(185,0,15,334,'#965354');
+    return windowLight()+shelf+loc(510,0,1.2,shelf)+loc(735,0,1.2,shelf)
+      +desk('#b8704a')+plant(461,253,.93)
+      +P('M193 140H395L527 394H43Z','#fff1a031')
+      +P('M238 142H353L496 399H125Z','#fff29247')
+      +R(176,272,123,18,TW,9)+R(185,268,108,12,yellow,6)
+      +L('M235 271L151 170L245 68L294 96',ink,14)
+      +L('M232 269L149 169L245 65L294 93','#ffb83a',8)
+      +C(151,171,14,TW)+C(151,171,8,yellow)+C(245,68,14,TW)+C(245,68,8,yellow)
+      +G('rotate(16 285 110)',C(285,148,24,cloud)+R(266,75,39,36,red,7)+P('M256 94H314L352 148H218Z',red)+P('M262 95H289L278 146H230Z','#ffac4f')+R(217,144,137,12,yellow,5))
+      +times(4,i=>loc(16+i%2*16,364-i*20,1,R(0,0,160,21,[red,yellow,teal,ink][i],3)+R(8,4,152,13,cream,4)))
+      +notes(329,355,1.26)+mug(496,327,.9,teal)
+      +G('translate(600 317) skewX(-27) rotate(5)',R(0,0,180,106,ink,6)+R(6,6,168,94,cream,3)
+      +R(17,16,47,71,yellow,3)+R(25,22,32,60,teal,4)
+      +times(4,i=>R(81,18+i*17,68-i*7,5,TW)))
+      +star(361,220,.68)+star(376,235,.31)
+      +L('M43 0V238H195V0','#ffcf8229',19);
+  }
+  function lab(){
+    const birdshot=R(-4,-4,149,117,cream)+R(2,1,137,92,'#62b3c8')
+      +C(103,24,18,'#ffe8a0')+L('M3 90L137 65M94 72L110 45','#466677',5)
+      +P('M14 78L44 54C64 33 63 13 86 21L94 30L108 33L91 37Q87 75 51 66Z',ink)
+      +P('M48 59Q59 56 68 41L88 37Q81 75 48 59Z','#ed9048')
+      +P('M27 68Q50 32 75 42Q68 61 27 68Z',TW)+C(84,28,3,cloud);
+    const windows=R(-4,-4,149,117,cream)+R(2,1,137,92,TW)
+      +times(6,i=>loc(10+i%3*41,7+Math.floor(i/3)*42,1,R(0,0,36,37,'#75c3de')
+      +P('M0 26L21 0H31L3 37H0Z','#c1f3e9')+L('M0 13H36M18 13V36',TW,2)))
+      +C(70,68,19,cream)+C(70,68,16,red)+L('M64 62L76 74M76 62L64 74',cream,4);
+    return windowLight()+R(0,0,530,238,'#416877')+R(6,7,520,225,'#b27450')+R(17,17,498,204,'#e3b577')
+      +R(526,7,262,220,'#628294')+R(535,14,243,208,'#b5deea')
+      +P('M539 193L687 14H728L582 221H539Z','#edf3df5c')+R(651,6,7,218,cream)
+      +times(7,i=>L('M570 '+(24+i*30)+'h170','#eff9ea',4,'stroke-dasharray="0.1 22"'))
+      +times(4,i=>R(28+121*i,30,112,159,cream)+times(8,j=>R(37+i*121,44+j*16,88-j*4,4,'#92bdc0')))
+      +L('M45 180L165 53L263 167L464 52',red,4)
+      +G('translate(67 35) rotate(7)',birdshot+C(72,-2,7,red))
+      +G('translate(250 45) rotate(-8)',windows+C(72,1,7,teal))
+      +G('translate(393 96) rotate(7)',R(0,0,80,82,yellow)+L('M9 23H69M9 35H69M9 47H45',red,4)+C(40,2,6,red))
+      +desk('#77b2c0')+plant(495,267,1)+notes(154,352,1.1)
+      +loc(329,242,1.12,G('rotate(-10)',L('M-51 -3C-71 -117 16 -52 75 -74Q159 -85 183 45',ink,8)
+      +times(2,i=>loc(102*i-51,0,1,P('M-26 -32H25L43 57H-43Z',ink)+R(-29,-43,58,28,ink,8)
+      +R(-25,-40,50,9,'#536c83',4)+R(-14,-4,7,40,'#698591',3)))
+      +R(-60,-15,122,45,TW,14)+R(-14,-23,28,56,ink,5)
+      +times(2,i=>loc(102*i-51,63,1,C(0,0,49,ink)+C(0,0,42,'#50687c')+C(0,0,37,ink)+C(0,0,30,'#3293ab')+P('M-27 11Q-32 -7 -20 -20Q0 -36 22 -19Z','#96e3dc')+C(12,-12,9,cloud)+C(-15,17,3,cloud)))));
+  }
+  function shop(){
+    const wheel= C(0,0,42,ink)+C(0,0,30,'#465765')+C(0,0,24,cream)+C(0,0,12,'#66778e')
+      +times(5,i=>G('rotate('+i*72+')',R(-3,-21,6,8,'#57788b',3)));
+    const car=loc(130,142,1,P('M8 171L-2 128Q0 94 35 90L87 80L126 23Q138 3 165 2H255Q286 1 301 22L342 75Q359 81 360 126L352 171Z','#ffb830')
+      +P('M-2 126L190 120L359 102V137L180 163H0Z','#ffd764')
+      +P('M115 77L143 23Q147 16 169 16H222L210 75Z',TW)
+      +P('M231 16H258Q281 16 294 34L326 74H228Z','#47738e')
+      +P('M121 71L181 16H193L134 72ZM236 66L275 20L288 30L249 72Z','#68b6cf')
+      +P('M20 109L65 106L45 126H0Z',cloud)+R(330,84,26,18,red,7)+R(-9,147,57,22,'#638294',8)
+      +L('M192 93H212M266 92H282',TW,6)
+      +L('M211 82L206 145H131L119 85M222 84V144H244L265 111',red,2)
+      +loc(83,169,1,wheel)+loc(292,169,1,wheel)
+      +times(22,i=>C(20+i*29%301,(i*29%301<110?89:10)+i*31%15,11+i%6,cream)));
+    return day()+tree(649,186,1.3)+R(0,0,568,301,'#f6c59a')+R(28,91,490,215,'#1b5873')
+      +R(64,120,296,158,'#437d90')+times(10,i=>R(28,69+i*7,490,5,'#aad0d1'))
+      +R(0,0,559,92,'#205781')+R(9,8,541,72,'#228bb6')
+      +R(14,12,526,5,cloud)+R(14,73,526,3,cloud)
+      +sign(265,61,'洗  车  ·  打  蜡',40,cream)
+      +times(12,i=>R(i*48-15,87,48,22,i%2?cream:red,7))
+      +L('M57 130C24 199 152 239 124 297Q114 330 237 321','#72cfbf',10)
+      +R(0,300,800,100,'#76adc1')+P('M0 320H389L446 332L380 342H593L476 368H210L264 359H14Z','#508698')
+      +P('M54 358H340L278 364L136 362ZM344 380L578 368L480 384Z','#b6e2e3')
+      +car+times(17,i=>loc(83+i*41%429,189+i*59%194,.25+i%6*.13,C(0,0,17,cream)+C(0,0,14,'#a4e6e8')+C(-6,-5,6,cloud)))
+      +loc(90,339,1,P('M-49 -43H48L35 43H-35Z',red)
+      +L('M-44 -36Q0 -125 45 -36',ink,4)+C(3,-54,22,cloud)+C(30,-46,15,cloud)+C(-21,-48,17,cloud)
+      +R(-51,-45,101,13,'#ff924f',5)+L('M-24 -16V22',cream,7))
+      +star(412,237,1.2)+star(201,177,1.4)+star(148,266,.86);
+  }
+  function headset(x,y,k,f){
+    return loc(x,y,k,L('M-70 17C-101 -139 100 -139 70 17',ink,25)
+      +L('M-74 4C-84 -136 91 -124 73 0',f,9)
+      +times(2,i=>G(i?'scale(-1 1)':'',G('rotate(-14 -66 27)',R(-90,-9,39,84,ink,14)+R(-68,-15,23,98,'#42406d',12)
+      +R(-94,3,26,55,f,9)+R(-87,20,10,19,cream,4))))
+      +L('M78 42Q69 85 0 87',ink,7)+R(-12,79,34,16,'#575a80',8));
+  }
+  function team(){
+    let cyan='#57f1f6', pink='#ff5b98';
+    const monitor=R(103,153,47,60,ink)+R(62,200,135,12,ink,5)
+      +R(-5,-5,260,165,cyan,10)+R(-4,-3,260,167,'#191c38',9)
+      +R(4,5,242,141,'#4453a1',3)
+      +P('M4 111L50 70L112 84L155 41L193 81L246 61V146H4Z','#607bd2')
+      +C(121,56,31,'#ffd567')
+      +P('M4 118L100 90L177 90L246 81V146H4Z','#1a315e')
+      +P('M76 146L118 88H146L172 146Z','#4071a3')
+      +P('M53 105V43L97 63V94ZM168 91V49L197 36V84Z','#262854')
+      +L('M55 104V45L94 64M198 80V38L170 51',cyan,3)
+      +L('M123 66V76M123 85V95M108 81H118M129 81H139',cream,2)
+      +times(5,i=>R(14+i*12,12,9,9,cyan,1)+R(179+i*12,12,9,9,pink,1))
+      +R(121,152,11,4,pink)+R(17,129,30,7,cyan)+R(53,129,24,7,cloud);
+    return base('#2b2657')+P('M0 0H800V137L0 85Z','#414079')
+      +times(7,i=>L('M'+(i*177-430)+' 0l181 99','#181e39',13))
+      +L('M-18 6L252 30L307 62H585L732 -20M800 30L704 92H570',pink,6)
+      +L('M11 4L146 81H62L0 47M460 12H610L660 -9',cyan,6)
+      +desk('#483665')+R(0,322,800,78,'#79519c')
+      +P('M0 331L800 258V324L0 367Z','#273365')
+      +loc(-113,119,.81,monitor)+loc(486,127,.85,monitor)
+      +G('translate(136 65) skewY(-2) scale(1.28)',monitor)
+      +P('M124 333L423 320L471 371L106 393Z',ink)
+      +times(4,j=>times(13,i=>loc(138+i*(21+j)+j*2,338+j*12-i*1.4,1,R(0,0,17+j,8,[cyan,'#9b9aff',pink,'#ffd2d7'][j],2))))
+      +loc(411,303,1,G('rotate(14)',headset(0,0,.87,pink)))
+      +L('M447 350C544 371 434 383 511 393L684 405',ink,5)
+      +L('M325 389L425 383',cyan,3)+star(105,60,.95,cyan);
+  }
+  function radio(){
+    const mic=loc(288,164,1,G('rotate(-13)',
+      L('M0 55V134L63 161M0 133L-58 147',ink,14)
+      +L('M0 96V130L59 155',red,4)
+      +L('M-67 -4V31C-68 109 69 109 67 31V-4',ink,12)
+      +R(-49,-101,98,164,ink,49)+R(-42,-95,84,152,'#f6d890',44)
+      +R(-33,-89,19,135,cream,9)
+      +times(6,i=>R(-39,-56+i*15,33,8,ink,4)+R(8,-56+i*15,32,8,ink,4))
+      +R(-3,-83,7,116,cloud,3)+R(-78,-21,21,35,red,6)+R(56,-21,21,35,red,6)));
+    return base('#482e4e')+times(28,i=>R(4+i*29,0,22,269,'#764464',6))
+      +R(349,22,390,210,ink,8)+R(362,36,364,182,'#283759')
+      +C(620,94,44,'#ffd276')+times(14,i=>loc(366+i*25,116+i*33%56,1,R(0,0,25,82,ink)
+      +times(3,j=>R(5,j*18+6,14,8,(i+j)%3?'#434979':yellow))))
+      +R(359,213,378,18,ink)
+      +R(18,5,165,65,'#ff563b35',11)+R(26,12,149,50,red,8)
+      +C(46,37,7,cloud)+sign(114,46,'ON AIR',24,cream)
+      +times(10,i=>loc(381+i*14,57+(i*23%49),1,C(0,0,2.5,cream)))
+      +R(0,72,184,183,ink,9)+R(8,81,167,164,'#303771')
+      +times(34,i=>{let h=8+i*13%41;return R(17+i*4.4,156-h/2,3,h,i%5?teal:yellow)})
+      +R(11,202,156,3,red)+R(71,88,2,152,red)
+      +desk('#b35b50')+P('M-10 285L196 264L166 405H0Z',TW)
+      +times(6,i=>loc(10+i*30,302-i*4,1,R(0,0,8,87,ink,4)+R(-6,16+i*33%55,19,11,i%2?cream:red,3)+C(4,-11,6,yellow)))
+      +mic+notes(336,374,.9)+headset(459,288,.82,red)+L('M401 329Q313 402 461 408',ink,5);
+  }
+  function stage(){
+    const bulb=(x,y)=>loc(x,y,1,R(-4,-4,8,12,ink,2)+C(0,11,16,'#ffde7436')+C(0,11,8,'#fff09d')+C(-2,10,4,cream));
+    const booth=loc(256,162,1,R(0,0,186,212,'#95334e')+R(10,3,166,197,red)
+      +R(25,24,138,106,cream)+R(35,33,118,91,ink)
+      +P('M36 111L72 33H109L69 111Z','#414674')
+      +L('M95 30V126',cream,6)+R(15,123,155,17,cream,2)
+      +R(52,154,82,30,'#80234d',4)+sign(93,176,'TICKET',16,yellow)
+      +R(-15,-50,215,62,ink,10)+R(-10,-45,205,52,red,7)
+      +R(-4,-40,194,42,'#f8d061',8)+sign(93,-6,'售 票 处',32,'#90244b')
+      +times(12,i=>C(6+16*i,-40,4,cream)+C(6+16*i,2,4,cream))
+      +R(7,114,35,10,red,4)+C(24,109,11,yellow)+R(7,110,35,8,ink,2));
+    return base('#464785')+times(45,i=>star(8+i*89%799,6+i*i*17%191,.15+i%3*.2))
+      +C(458,66,34,'#fff5b3')+C(473,50,29,'#464785')
+      +times(6,i=>R(415+i*75,118+i*37%95,77,131,TW))
+      +tree(629,146,1.14)+tree(767,197,1.03)
+      +R(0,264,800,141,'#473962')+P('M0 266L360 266L552 400H0Z','#775479')
+      +R(0,79,337,200,ink)+R(0,90,330,189,'#873463')
+      +P('M95 98H221L290 276H4Z','#ffb17380')
+      +P('M151 98H204L251 276H130Z','#fff39850')
+      +times(6,i=>R(i*24-61,86,34,191,i%2?red:'#bc3a4e',13))
+      +times(6,i=>R(209+i*24,86,34,191,i%2?red:'#bc3a4e',14))
+      +R(-12,83,351,42,'#b43554',12)
+      +times(6,i=>C(34+i*53,112,28,'#d34747'))
+      +R(0,265,332,19,'#ffbc65')+R(0,284,340,18,'#9e524b')
+      +L('M143 260V200L159 183M123 262L143 248L159 261',ink,4)+C(161,181,8,ink)
+      +booth+L('M0 4Q330 138 811 2',ink,4)
+      +times(15,i=>{let t=i/15;return bulb(660*t+151*t*t,4+268*t-270*t*t)})
+      +times(3,j=>times(3+j,i=>loc(17+i*90-j*31,323+j*49,1+j*.2,R(-32,-12,65,63,ink,12)+R(-29,-16,59,49,j%2?'#c44555':'#fa7860',12)+R(-21,-9,44,5,'#ffb470',3))))
+      +star(198,43,.9)+star(489,115,1);
+  }
+  function track() {
+    const mast=R(-6,0,12,155,TW)+R(-3,2,5,153,cloud)
+      +R(-48,-24,96,45,TW,5)
+      +times(12,i=>C(i%6*15-37,Math.floor(i/6)*19-11,6,cloud));
+    return day()+tree(685,195,1.09)+tree(95,159,.97)
+      +P('M158 152H529L561 207H112Z',cream)
+      +P('M110 152L153 127H566L529 152Z','#517fa5')
+      +L('M111 152H529L566 127',TW,6)
+      +times(13,i=>R(145+i*31,158,26,25,'#75bcc8'))
+      +times(4,i=>R(104-i*12,188+i*9,465+i*24,8,i%2?cream:teal))
+      +loc(138,79,.94,mast)+loc(553,115,.66,mast)
+      +R(0,224,800,180,'#87c861')+P('M0 228H800V245H348Q258 246 180 258L0 307Z','#6bb05e')
+      +R(722,236,78,16,'#ec6550')+P('M0 240Q222 214 723 236V252Q162 250 500 400H0Z','#ec6550')
+      +P('M723 252Q162 250 500 400H370Q34 243 723 248Z','#e95743')
+      +times(5,i=>L('M'+(500-i*130)+' 400Q'+(162-i*128)+' '+(250-i*6)+' 723 '+(252-i*4)+'H800',cream,3))
+      +P('M0 346L373 304L374 310L0 358Z',cream)
+      +L('M282 262L287 54',TW,5)+P('M287 54Q322 48 365 77Q395 91 426 62L408 93L423 121Q389 145 341 119Q304 101 286 112Z',red)
+      +P('M287 54Q322 48 365 77Q395 91 426 62Q394 111 341 82Q307 66 287 79Z','#ff9256')
+      +C(285,49,6,yellow)
+      +L('M323 72L345 94L319 105M348 80L370 102L344 113',cream,6)
+      +loc(128,305,.74,P('M-51 44L-33 28H30L54 44L53 52H-51Z',ink)+P('M-34 39L-5 -61H8L37 39Z',red)
+      +P('M-20 -8H22L28 12H-26Z',cream))
+      +times(4,i=>loc([349,245,155,73][i],315+i*12,1,G('skewX(25)',sign(0,40,''+(i+1),35,cream))))
+      +P('M195 246H282L333 253L212 248Z','#c94846')
+      +L('M273 265H291',ink,5);
+  }
+  function workshop(){
+    const grid=times(11,i=>L('M'+(80+i*30)+' 90v164','#4e948e',1.5))+times(6,i=>L('M70 '+(100+i*28)+'h324','#4e948e',1.5))
+    const fan=C(0,0,58,ink)+C(0,0,52,cream)+times(4,i=>G('rotate('+i*90+')',P('M0 0Q-15 -48 20 -42Q53 -29 0 0',teal)))+C(0,0,12,yellow)
+    return windowLight()+desk()+volumes(480,255,9,2.1,3)
+    +R(44,49,378,234,ink,12)+R(58,63,350,204,'#235564',5)+grid
+    +L('M94 160h64v-40h72v82h118',yellow,6)
+    +[94,158,230,348].map((x,i)=>C(x,[160,120,202,202][i],8,cloud)).join('')
+    +R(32,274,402,22,'#4a5881',8)+R(89,278,233,8,cream,4)
+    +R(69,93,95,35,red,4)+sign(116,118,'04',25,cloud)
+    +L('M333 327v-51',ink,16)+R(276,320,113,13,ink,5)+loc(333,224,1.29,fan)
+    +loc(170,337,1.2,R(-68,-51,131,45,yellow,9)+R(-60,-41,115,23,teal,4)+C(-37,-4,26,ink)+C(39,-4,26,ink)+C(-37,-4,12,cream)+C(39,-4,12,cream)+L('M-10 -51v-23h40',ink,6)+C(30,-74,8,red))
+    +plant(468,293,1.02)+star(226,174,.75)+star(424,309,.8)
+  }
+  function market(){
+    return base('#3b476c')+times(62,i=>C(i*161%800,(i*i*27)%180,1.4+i%2,cream))
+    +C(378,60,35,'#ffe6ab')+times(14,i=>R(i*66,88+(i*43)%95,62,222,'#292c55'))
+    +R(0,340,800,80,'#80546a')+times(2,k=>loc(k*452-32,k*33,1,
+      R(50,144,362,221,'#ab504f',6)+R(62,165,337,124,'#fbaf55')
+      +R(42,282,380,80,'#167e7e',5)+R(28,273,402,20,'#ffdc74',5)
+      +times(10,i=>P('M'+(37+39*i)+' 116h39l9 48h-40Z',i%2?red:cream)+C(66+39*i,164,19,i%2?red:cream))
+      +R(140,83,182,63,ink,6)+R(146,89,170,51,'#fbb941',5)+sign(231,126,k?'馄 饨':'手打糖水',31,ink)
+      +times(3,i=>loc(110+i*64,273,1,P('M-10 -51L-21 -80',red)+L('M-5 -40l-14 -42',teal,6)+P('M-25 -57H24L17 0H-19Z',cream)+P('M-19 -43H20L14 -6H-15Z',i===1?'#ff7b49':'#f4c934')+R(-28,-61,55,8,teal,2)))
+      +R(300,188,78,76,cream)+times(3,i=>R(310,199+i*19,54-i*5,5,red))
+      +R(122,302,215,42,'#126468',4)+sign(230,331,k?'热 汤':'夜 市',24,cream)))
+    +L('M0 13Q220 94 473 9T850 18',ink,5)
+    +times(8,i=>loc(9+i*67,20+163*(i/7)*(1-i/7),1,C(0,0,19,'#ffe1a43d')+C(0,0,10,yellow)+C(-3,-3,5,cream)))
+  }
+  switch(key){
+    case 'workshop': return workshop();
+    case 'market': return market();
+
+    case 'dorm': return dorm();
+    case 'library': return library();
+    case 'lab': return lab();
+    case 'shop': return shop();
+    case 'team': return team();
+    case 'radio': return radio();
+    case 'stage': return stage();
+    case 'track': return track();
+    default: return campus();
+  }
+}
+
+;
+// 从六条线的十二个回收镜头里留下的实物，独立绘制，图鉴与分享共用。
+function memento(n){
+ const ink='#202940',white='#fffdf1',red='#ff704c',gold='#ffcc47',sea='#21b699',blue='#559ade'
+ const box=(x,y,w,h,c,r=4)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" rx="${r}"/>`
+ const dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`
+ const stroke=(d,c='none',s=ink,t=4)=>`<path d="${d}" fill="${c}" stroke="${s}" stroke-width="${t}"/>`
+ const line=(d,c=ink,t=4)=>stroke(d,'none',c,t)
+ const bar=(x,y,l,c=ink)=>box(x,y,l,5,c,2)
+ const tape=(x,y)=>dot(x,y,15,ink)+dot(x,y,7,white)
+ const glass=dot(93,85,30,ink)+dot(93,85,22,blue)+dot(93,85,14,ink)+dot(100,77,5,white)
+ let all=[
+ line('M77 54C122 8 25 36 56 25')+box(44,51,70,86,ink,32)+box(49,56,60,76,red,26)+line('M49 89h60M79 56v33')+box(74,65,10,15,white)+line('M60 101q4 16 16 19',gold),
+ box(37,48,46,24,ink)+box(35,38,19,9,red)+box(21,51,118,70,ink,12)+box(26,57,108,57,white)+box(27,72,106,32,red)+dot(42,65,5,ink)+glass,
+ box(34,27,93,105,ink)+box(39,32,83,95,red)+box(45,38,71,83,white)+stroke('M61 49h38q0 28-19 29Q61 76 61 49Z',gold)+line('M80 77v12m-11 0h22M61 53H50q0 15 13 15M99 53h11q0 15-13 15')+bar(55,100,51)+bar(64,110,34,red),
+ box(29,31,101,100,ink,8)+box(34,36,91,90,sea)+box(49,36,70,90,white)+[48,67,86].map(y=>bar(55,y,55)+bar(55,y+8,42,blue)).join('')+line('M58 115l9-6 8 4 10-9 14 9 9-6',red,5),
+ box(56,20,47,83,ink,24)+box(61,25,37,72,red,21)+line('M46 71q-3 42 33 42t35-42M79 114v22M55 136h49',ink,7)+line('M60 57h38M60 67h38M60 77h38',gold,5)+line('M26 52l10 6m-4-22 12 9m79 11 11-6m-17-7 8-10',sea),
+ box(20,42,120,85,ink,10)+box(25,47,110,75,sea)+box(31,53,98,47,white)+tape(55,75)+tape(104,75)+box(74,71,11,9,red)+line('M47 122l8-16h50l8 16',ink,6)+dot(117,43,15,gold)+dot(117,43,7,white),
+ box(35,30,88,110,ink)+box(40,35,78,100,white)+box(60,23,40,18,blue)+dot(80,25,8,ink)+line('M56 60h47M56 74h47M56 88h47',ink,5)+stroke('M52 112l10-12 10 14-21 4Z',red)+line('M85 105l5 8 16-17',sea,7),
+ stroke('M20 111Q49 79 43 45Q70 48 77 73Q104 40 129 41Q128 80 100 96L82 121Z',blue)+stroke('M39 112Q50 97 72 95Q68 58 94 58Q116 55 117 86Q110 121 66 123Z',white)+stroke('M115 73l21 11-19 6',gold)+dot(101,75,5,ink)+line('M60 106q13-12 30-10',sea,6),
+ stroke('M18 49H142V71Q123 81 142 91V115H18V92Q37 82 18 71Z',gold)+line('M110 53v9m0 13v9m0 13v10')+stroke('M64 60l7 14 17 2-13 12 3 16-14-7-15 7 3-16-12-12 17-2Z',red),
+ box(32,26,96,111,ink)+box(38,32,84,99,red)+box(46,41,68,77,'#493064')+line('M87 42v76M48 72h65',gold,5)+dot(69,96,7,white)+box(24,116,111,11,white)+line('M15 46L6 37m4 26H2m139-8 9-8m-9 24h13',sea,5),
+ line('M44 31v107',ink,9)+dot(44,26,9,red)+stroke('M48 34Q76 19 97 35T143 36L129 58L139 89Q114 100 91 86Q68 74 48 92Z',gold)+line('M64 55h36m-35 9h21',white,6),
+ box(23,24,116,112,ink,4)+box(28,29,106,102,white)+box(35,36,92,73,blue)+dot(103,53,12,gold)+stroke('M37 84h88v23H37Z',red,red,1)+line('M37 94h87',white,3)+dot(69,64,10,ink)+line('M66 76l14 9 9-15m-23 6-13 11m13-10-8 22m4-11 13 8',ink,6)+bar(90,118,27,sea)
+ ]
+ 
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" stroke-linejoin="round" stroke-linecap="round">${dot(80,82,76,ink)+dot(80,78,75,white)+dot(80,78,67,['#ffdfaa','#d2f4ec','#ffdbd4','#ceebff','#ffe9af','#d5f4d7'][Math.floor(n/2)])}${all[n]}</svg>`
+}
+const tokens=['借来的鼠标','场边的相机','三等奖状','交班账本','直播话筒','校园录音带','那页巡查表','窗上的鸟印','第一张票根','旧售票亭','小黄旗','冲线照片']
+function collected(g,i,j){
+ return `<div class="collector">${art(g,rooms[i],i)}<div class="sticker">${memento(i*2+j)}</div></div>`
+}
+
+
+;
+const $=id=>document.getElementById(id),app=$('app'),sheet=$('sheet')
+const icons={dice:'M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2 M7 7h.4M17 7h.4M7 17h.4M17 17h.4M12 12h.4',arrow:'M3 12h17m-7-7 7 7-7 7',book:'M12 6Q6 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',clock:'M12 3a9 9 0 1 0 .01 0M12 7v5l4 2',pause:'M8 5v14M16 5v14',play:'M6 4v16l13-8Z',menu:'M4 6h16M4 12h16M4 18h16',share:'M12 15V2l5 5m-5-5-5 5m-3 4v10h16V11',save:'M12 3v13l5-5m-5 5-5-5m-4 6v4h18v-4'}
+const icon=k=>`<svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="${icons[k]}" fill="none" stroke="currentColor" stroke-width="${k==='pause'?4:2.3}" stroke-linejoin="round" stroke-linecap="round"/></svg>`
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+function button(label,action,cl='',attrs=''){return `<button type="button" class="${cl}" onclick="${action}" ${attrs}>${label}</button>`}
+const head=i=>`<span class="head" style="background:${colors[i]}"><svg viewBox="10 -2 180 180">${person(i)}</svg></span>`
+function art(g,key='gate',who=-1,mood='happy'){
+ const group=who===-1,cap=key==='grad',ids=group?[g.mates[0].i,g.mates[2].i,6,g.mates[1].i]:[who]
+ const cast=ids.map((i,k)=>{
+  const [x,y,s,rot]=group?[[15,137,1.17,-7],[556,120,1.28,6],[195,111,1.35,-3],[401,154,1.15,3]][k]:[472,24,1.66,3]
+  return `<g transform="translate(${x} ${y}) scale(${s}) rotate(${rot} 100 200)">${person(i,group&&k===3&&!cap?'wow':mood,cap)}</g>`
+ }).join('')
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${cap?'毕业合影':group?'404 合照':who===6?'校园生活':stories[who].name+'的故事'}">${backdrop(key)}${cast}</svg>`
+}
+let g,previous=null,mem={},book=[],view='',toastTimer,posterURL='',renderId=0
+const rates=[1,2,4,8,12,16],ink=['#3198c1','#ff814d','#13a189','#926dc8','#dfb22a']
+const slot='uni404.v12.',copy=x=>JSON.parse(JSON.stringify(x))
+function get(k,f=null){try{return JSON.parse(localStorage.getItem(slot+k))??mem[k]??f}catch{return mem[k]??f}}
+function put(k,v){mem[k]=copy(v);try{localStorage.setItem(slot+k,JSON.stringify(v));return true}catch{return false}}
+function toast(s){$('toast').textContent=s;$('toast').className='show';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').className='',2300)}
+function closeSheet(){sheet.close();last=performance.now()}
+function modal(title,html){
+ sheet.innerHTML=`<div class="modalhead split"><h2>${title}</h2>${button('×','closeSheet()','','aria-label="关闭"')}</div><div class="inside">${html}</div>`
+ if(!sheet.open)sheet.showModal()
+ sheet.scrollTop=0
+}
+sheet.addEventListener('click',e=>{if(e.target===sheet){const r=sheet.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)closeSheet()}})
+function save(){return put('now',g)}
+function manualSave(){let ok=put('pinned',g);closeSheet();toast(ok?'已另存当前进度':'存储不可用，本次打开期间可读')}
+function restore(k){
+ const v=get(k)
+ if(!v)return
+ closeSheet();g=copy(v);if(!g.done)g.paused=true
+ update();window.scrollTo(0,0)
+}
+function recall(k){modal('读入进度',`<p>回到${dateAt(get(k).n)}。当前的自动进度会被替换。</p>${button('读档','restore(\''+k+'\')','primary full')}`)}
+function badge(){return button(icon('book')+' 图鉴','album()','link')}
+function intro(again=false,seed){
+ let old=g;view='home';g=fresh(seed??crypto.getRandomValues(new Uint32Array(1))[0]);renderId++
+ if(again){g.name=old.name;g.auto=old.auto;g.minutes=old.minutes}
+ previous=get('now')
+ const s=schools[g.school],f=homes[g.home],gift=gifts[g.gift],same=previous?.done
+ app.innerHTML=`<section class="arrival"><header class="split"><h1>大学四年</h1><div class="row">${widthKey()}${badge()}</div></header>
+ ${panorama('gate')}
+ <div class="info"><div class="split"><div><h2>${s[0]}</h2><p>${majors[g.major][0]}</p></div>
+ <label class="nick">姓名<input id="nick" autocomplete="off" maxlength="8" placeholder="无名同学" aria-label="新生署名" value="${esc(g.name)}" oninput="g.name=this.value"></label></div>
+ <p class="meta">${f[0]}　·　${gift[0]}　·　结余 ¥${g.cash}</p>
+ <div class="split roommateHead"><b>404 寝室</b><small>每周有 ${g.limit} 格课余时间</small></div>
+ <div class="mates">${g.mates.map((m,k)=>button(head(m.i)+'<b>'+stories[m.i].name+'</b><small>'+stories[m.i].club+' · '+habit[m.sleep]+' · '+traits[m.trait]+'</small> ›','profile('+k+')')).join('')}</div></div>
+ <div class="foot"><div class="split prefs"><label>整局约 <select id="minutes" aria-label="整局时长" onchange="g.minutes=+this.value">${[3,5,8,12].map(v=>'<option '+(v===g.minutes?'selected':'')+' value="'+v+'">'+v+' 分钟 ▾</option>').join('')}</select></label>${button('自动抉择 <span class="toggle '+(g.auto?'yes':'')+'"></span>',"g.auto=!g.auto;this.firstElementChild.classList.toggle('yes');this.setAttribute('aria-pressed',g.auto)",'','aria-pressed="'+g.auto+'"')}</div>
+ ${previous?'<div class="row resume">'+button((same?'查看上局毕业照':'继续上局 · '+dateAt(previous.n)),'restore(\'now\')','save')+'</div>':''}
+ <div class="row">${button(icon('dice')+' 重抽','intro(true)','outline link')}${button('入学 '+icon('arrow'),"begin()",'primary link','id="begin"')}</div>
+ ${get('pinned')?button('从手动存档继续','restore(\'pinned\')','full'):''}</div></section>`
+ window.scrollTo(0,0)
+}
+
+function begin(ok=false){
+ if(previous&&!previous.done&&!ok)return modal('新学年',`<p>新开局会替换上局的自动进度，保留手动存档和图鉴。</p>${button('确认开学','begin(true)','primary full')}`)
+ closeSheet();g.name=g.name.trim()||'无名同学';advance(g);update();window.scrollTo(0,0)
+}
+function profile(k){
+ const m=g.mates[k],s=stories[m.i]
+ modal('床位 0'+(k+1)+'　'+s.name,art(g,rooms[m.i],m.i)+`<h3>${s.club} · ${s.skill}</h3><p>行李里有${items[m.i]}。</p><p>${habit[m.sleep]}，${traits[m.trait]}。${['会多查一遍记录。','看到人忙就会来搭手。','擅长给活动找新玩法。','陪练时专长长得更快。'][m.trait]}</p><p>和你默契 ${m.bond} / 100</p>${view!=='home'?button('看看全寝室','profileList()','white full'):''}`)
+}
+function profileList(){modal('寝室通讯录',g.mates.map((m,k)=>button(head(m.i)+stories[m.i].name+' · '+stories[m.i].club+'<small>默契 '+m.bond+'</small>','profile('+k+')','choice')).join(''))}
+const stamp=n=>{
+ const days=[[3,17,12,5,24,14,9],[3,18,11,5,19,8,2],[8,9,22,7,25,13,12],[6,24,15,7,26,10,1],[5,20,23,8,17,9,10],[4,6,20,11,3,21,12],[8,10,24,6,26,29,8],[3,5,24,11,29,12,22]]
+ let m=calendar[Math.floor(n/7)][n%7]
+ return m+'.'+String(days[Math.floor(n/7)][n%7]).padStart(2,'0')
+}
+function widthKey(){return button(document.body.classList.contains('wide')?'竖屏':'全宽','toggleWidth()','widthBtn')}
+function toggleWidth(){document.body.classList.toggle('wide');document.querySelectorAll('.widthBtn').forEach(b=>b.textContent=document.body.classList.contains('wide')?'竖屏':'全宽');if(view==='game'&&following)scrollLatest()}
+function panorama(key){return `<svg class="panorama" viewBox="0 32 800 265" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${backdrop(key)}</svg>`}
+function logRow(e){
+ let month=e.n%7===0
+ const note=e.note||''
+ const special=[3,31,32,50,54,55].includes(e.n)
+ return `${month?'<div class="termline">'+terms[Math.floor(e.n/7)]+'</div>':''}
+ <section class="lineItem" data-n="${e.n}"><time>${stamp(e.n)}</time>
+ <div class="words">${e.before?'<div>'+e.before+'</div>':''}<span>${e.text}</span>${e.aside?'<div>'+e.aside+'</div>':''}
+ ${e.choice?'<div class="myChoice">'+(e.via?'自动 · ':'')+'↳ '+e.choice+'</div>':''}
+ ${note?'<div class="fine">'+note+'</div>':''}
+ ${e.cash?'<div class="fine">'+e.cash+'</div>':''}
+ ${e.tip?button(facts[e.tip][0]+' ↗','detail(\''+e.tip+'\')','tip'):''}
+ ${special?button('看照片','viewArt('+e.n+')','piclink'):''}</div></section>`
+}
+function viewArt(n){let e=g.log[n];modal(dateAt(n),art(g,e.pic,e.who,g.pending&&g.n===n?'thinking':'happy')+'<p>'+e.text+'</p>')}
+let following=true,drawn=-1,oldGame
+function scrollLatest(){const f=$('feed');if(!f)return;following=true;f.scrollTop=f.scrollHeight;syncCatch()}
+function syncCatch(){const c=$('catch');if(!c)return;c.hidden=following&&!g.done;c.textContent=g.pending?'有个选择等你 ↓':g.done?'查看毕业照 ↓':'回到最新 ↓'}
+function initPage(){
+ app.innerHTML=`<section class="journal">
+ <header class="journalTop"><div class="split"><div><div id="today"></div><small>${schools[g.school][0]} · ${majors[g.major][0]}</small></div>
+ <div class="row">${widthKey()}${button('回看','historyPanel()')}${button(icon('menu'),'menu()','','aria-label="菜单与存档"')}</div></div>
+ <div class="termProgress"><b id="termFill"></b></div><button id="quick" onclick="plan()" aria-label="查看属性与分配时间"></button></header>
+ <div class="reader"><div id="feed" tabindex="0" aria-label="四年记录"></div><button id="catch" onclick="jumpBack()" hidden></button></div>
+ <div id="decision"></div>
+ <footer class="deck"><div class="playhead"><div id="cursor"></div></div>
+ <div class="row"><button id="pause" onclick="togglePause()" class="play"></button><div class="rates">${rates.map(r=>button(r+'×','speed('+r+')')).join('')}</div></div>
+ <div class="actions actionbar">${button('分配时间','plan()')}<button id="automatic" onclick="automatic()"></button><button id="step" onclick="step()">下一条</button><button id="jump" onclick="fast()">到抉择 »</button></div></footer></section>`
+ drawn=-1;oldGame=g;following=true
+ $('feed').addEventListener('scroll',()=>{let f=$('feed');if(!f)return;let near=f.scrollHeight-f.scrollTop-f.clientHeight<=10;following=near;syncCatch()},{passive:true})
+}
+function jumpBack(){if(g.done){finish();return}scrollLatest();update()}
+function update(){
+ if(g.done&&(view!=='game'||following||oldGame!==g)){finish();return}
+ if(view!=='game'||oldGame!==g)initPage()
+ view='game';save()
+ let f=$('feed'),q=g.pending,a=arc(g),e=current(g),st=f.scrollTop,follow=following
+ $('today').innerHTML=terms[term(g)]+'<span> '+stamp(g.n).replace('.',' 月 ')+' 日</span>'
+ $('termFill').style.width=(g.n+1)*100/56+'%'
+ const stat=[['绩点',g.credits?g.gpa.toFixed(2):'—'],['精力',Math.round(g.energy)],['结余','¥'+g.cash],[a?a.skill:'项目',Math.round(a?g.skill:g.stats[1])]]
+ $('quick').innerHTML=stat.map(([name,v],i)=>'<span>'+name+' <b>'+v+'</b>'+(e.diff?.[i]?'<sup class="'+(e.diff[i]<0?'loss':'gain')+'">'+(e.diff[i]>0?'+':'')+e.diff[i]+'</sup>':'')+'</span>').join('')
+ if(drawn<g.n){
+  if(drawn>=0&&g.log[drawn].choice&&!f.lastElementChild.querySelector('.myChoice'))f.lastElementChild.outerHTML=logRow(g.log[drawn])
+  f.insertAdjacentHTML('beforeend',g.log.slice(drawn+1).map(logRow).join(''));drawn=g.n
+ }
+ let box=$('decision')
+ box.innerHTML=q?`<div class="decideTop">${g.auto?(g.paused?'已暂停':'自动抉择'):'等你选'} <span>${['周五晚上','周末安排',({lamp:'换灯',stall:'旧物摊',tools:'工具箱',fee:'买书'})[g.problem],arc(g)?.name,'暑假安排'][['route','project','room','turn','future'].indexOf(q.key)]}</span></div>${q.labels.map((s,i)=>button(s+'<small>'+q.hints[i]+'  ›</small>','decide('+i+')','choice '+(g.auto&&i===q.best?'recommended':''))).join('')}`:''
+ let pause=$('pause')
+ pause.setAttribute('aria-label',g.paused?'继续':'暂停');pause.innerHTML=icon(g.paused?'play':'pause')
+ document.querySelectorAll('.rates button').forEach((b,i)=>{b.classList.toggle('on',rates[i]===g.rate);b.setAttribute('aria-pressed',rates[i]===g.rate)})
+ $('automatic').textContent=g.auto?'自动中':'自动抉择';$('automatic').classList.toggle('on',g.auto);$('automatic').setAttribute('aria-pressed',g.auto)
+ $('jump').disabled=$('step').disabled=!!q||g.done
+ $('step').textContent=g.n===55?'毕业照':'下一条'
+ $('jump').textContent=g.n>=39?'到毕业 »':'到抉择 »'
+ if(follow)scrollLatest();else{f.scrollTop=st;following=false;syncCatch()}
+ clockPaint();last=performance.now()
+}
+function decide(i){if(choose(g,i)){advance(g);following=true;update()}}
+function fast(){if(g.pending)return;following=true;jump(g);update()}
+function step(){if(g.pending)return;following=true;advance(g);update()}
+
+function speed(r){g.rate=r;save();document.querySelectorAll('.rates button').forEach((b,i)=>{b.classList.toggle('on',rates[i]===r);b.setAttribute('aria-pressed',rates[i]===r)})}
+function automatic(){g.auto=!g.auto;if(g.pending)g.remain=g.minutes*60000/56;update()}
+function togglePause(){g.paused=!g.paused;update()}
+function detail(k){
+ let [title,txt,source,url]=facts[k]
+ modal(title,`<p>${txt}</p><small>出处　<a rel="noopener noreferrer" target="_blank" href="${url}">${source} ↗</a></small>`)
+}
+function historyPanel(only=false){
+ let log=g.log.slice().reverse().filter(e=>!only||e.choice)
+ modal('四年回看',button(only?'查看所有经历':'只看抉择','historyPanel('+(!only)+')','sm')+ (log.map(e=>`<div class="entry"><small>${terms[Math.floor(e.n/7)]}　${stamp(e.n)}</small><p>${e.before||''}${e.text}${e.aside||''}</p>${e.cash?'<small>'+e.cash+'</small>':''}${e.choice?'<b>'+(e.via?'自动':'你')+'选了「'+e.choice+'」</b><small>'+e.effect+'</small>':''}${e.note?'<div class="effect">'+e.note+'</div>':''}${e.tip?button('✦ '+facts[e.tip][0],'detail(\''+e.tip+'\')','tip'):''}</div>`).join('')||'<p>还没走到第一个路口。</p>'))
+}
+function menu(){const v=get('pinned')
+ modal('404 · 随身手册',`<p>${esc(g.name)}　${schools[g.school][0]}<br>${majors[g.major][0]} · ${g.role}</p>
+ <div class="actions">${button('寝室通讯录','profileList()','white')}${button('图鉴','album()','white')}${button('收支','ledgerView()','white')}</div>
+ <div class="entry"><b>整局时长</b> <small>1 倍速，手动等待另计</small><div class="presets">${[3,5,8,12].map(v=>button(v+' 分钟','pace('+v+')',v===g.minutes?'on':'')).join('')}</div></div>
+ <h3>存档</h3><small>${save()?'每一幕自动存到本浏览器。':'浏览器禁用了存储，关闭后进度会丢失。'}手动存档可单独回到当前节点。</small>
+ ${button(v?'覆盖手动存档':'手动存档','manualSave()','primary full')}${v?button('读档 · '+dateAt(v.n),'recall(\'pinned\')','outline full'):''}
+ ${button('回到开学前','closeSheet();intro(true)','full')}`)
+}
+function pace(v){g.remain*=v/g.minutes;g.minutes=v;update();menu()}
+function ledgerView(){
+ const body=g.ledger.slice().reverse().map(([n,l,v,b])=>`<div class="entry split"><div>${l}<small>${terms[Math.floor(n/7)]}　${stamp(n)}</small></div><div class="money">${v>0?'+':''}${v} 元<small>余 ${b}</small></div></div>`).join('')
+ modal('结余 ¥'+g.cash,`<p>开学带来 ${g.initialCash} 元，后来收到 ${g.earned} 元，花了 ${g.spent} 元。</p><small>这里只记基本吃住以外的钱。每学期家里另给 ${[29,64,42,34][g.home]} 元零用。钱不够时有些活动得换个做法。</small>${body}`)
+}
+function shiftWork(){
+ g.shift=!g.shift
+ if(g.shift){g.unshifted=g.hours.slice();setHours(g,g.hours)}
+ else if(g.unshifted)g.hours=g.unshifted.slice()
+ save();plan()
+}
+function tweak(i,v){if(g.hours[i]+v<0||g.hours.reduce((a,b)=>a+b)+v>available(g))return;g.hours[i]+=v;g.unshifted=null;save();plan()}
+function preset(i){g.hours=([ [4,2,2,2],[7,1,1,1],[2,6,1,1],[2,1,6,1],[2,1,1,6],[3,2,1,2] ][i]).slice();g.hours[0]-=10-g.limit;g.unshifted=null;setHours(g,g.hours);save();plan()}
+function setFocus(i){g.focus=g.focus===i?null:i;save();plan()}
+function plan(){
+ let remaining=available(g)-g.hours.reduce((a,b)=>a+b),a=arc(g),p=projects[g.project],desc=['累计 '+g.credits+' 学分',(p?p[0]:'课程实践')+' · '+Math.round(g.stats[1]),(a?a.club:'校园活动')+' · '+Math.round(g.stats[2]),(a?a.skill:'自由探索')+' · '+Math.round(a?g.skill:g.stats[3])]
+ let top=sheet.open?sheet.scrollTop:0
+ modal('每周忙什么？',`<div class="split"><b>课余 ${g.limit} 格</b><small>休息 ${remaining} 格 · 精力 ${Math.round(g.energy)}</small></div><div class="alloc">${g.hours.map((v,i)=>('<i style="background:'+ink[i]+'"></i>').repeat(v)).join('')+(g.shift?'<i style="background:#9c8163"></i>'.repeat(2):'')+'<i style="background:#d5cfbd"></i>'.repeat(remaining)}</div>
+ <small>先减再加，空出来的时间用来休息。</small>
+ ${axes.map((x,i)=>`<div class="entry split"><div><b>${x}</b><small>${desc[i]}</small></div><div class="row stepper">${button('−','tweak('+i+',-1)','','aria-label="减少'+x+'" '+(!g.hours[i]?'disabled':''))}<b>${g.hours[i]}</b>${button('＋','tweak('+i+',1)','','aria-label="增加'+x+'" '+(!remaining?'disabled':''))}</div></div>`).join('')}
+ <div class="presets">${['均衡','冲绩点','做项目','跑社团','练专长','多休息'].map((x,i)=>button(x,'preset('+i+')')).join('')}</div>
+ <div class="entry split job"><div><b>图书馆值班</b> <small>每周 2 格 · 每段 +32 元，额外消耗精力</small><small>开启时从最多的一项匀出空缺的时间。</small></div>${button(g.shift?'不排班':'排班','shiftWork()',g.shift?'on':'white','id="workShift" aria-pressed="'+g.shift+'"')}</div>
+ <div class="split"><span>结余 ¥${g.cash}</span>${button('查收支 ›','ledgerView()','tip')}</div>
+ ${a?`<h3>${a.club} · 加练</h3><small>某项分到 2 格以上，精力够 16，就能加练。再点取消。</small>
+ <div class="presets practice">${focusText[g.route].map((x,i)=>button(axes[i]+' · '+x,'setFocus('+i+')',g.focus===i?'on':'')).join('')}</div>
+ <small>${g.focus==null?'未安排加练':g.hours[g.focus]<2?'该方向不足 2 格，加练待命':g.energy<16?'精力不足，先休息':'已安排 · '+focusText[g.route][g.focus]}　累计 ${g.practiced||0} 次</small>`:''}
+ <h3>学期 GPA</h3><small>${g.past.map(v=>v.toFixed(2)).join(' · ')||'期末出分'}<br>${gifts[g.gift][0]} · ${schools[g.school][2]}有校园加成。学业影响考研，项目和社团影响实习，兴趣练专长。数值、门槛仅为游戏设定。</small>
+ ${button('按这样安排','closeSheet()','primary full')}`)
+ sheet.scrollTop=top
+}
+function album(){
+ let cards=stories.flatMap((s,i)=>s.ends.map((v,j)=>({v,i,j})))
+ modal('毕业图鉴　'+book.length+' / 16',`<small>每位室友有两张结局卡。毕业后收藏，点亮后可翻看。</small><div class="grid">${cards.map(({v,i,j})=>book.includes(i*2+j)?button(collected(g,i,j)+v.title,'memoryCard('+i+','+j+')'):`<div class="locked">${stories[i].club}　0${j+1}<br>◇　未解锁</div>`).join('')}</div>
+ <h3>隐藏纪念章</h3><div class="grid">${extras.map(([title,key],i)=>book.includes(i+12)?button(art(g,key,6)+title,'extraCard('+i+')'):`<div class="locked">◇　${['寝室里的事','热闹的寝室','最拿手的事','项目老手'][i]}<br>未解锁</div>`).join('')}</div>`)
+}
+function extraCard(i){let [title,key,desc]=extras[i];modal(title,art(g,key,6)+'<p>'+desc+'</p>'+button('返回图鉴','album()','outline full'))}
+function memoryCard(i,j){let v=stories[i].ends[j];modal(v.title,collected(g,i,j)+'<h3>'+tokens[2*i+j]+' · '+v.role+' · '+stories[i].name+'</h3><p>'+v.tail[4]+'</p>'+button('返回图鉴','album()','outline full'))}
+function clockPaint(){const bar=$('cursor');if(bar)bar.style.transform='scaleX('+clamp(1-g.remain*56/(60000*g.minutes),0,1)+')'}
+window.addEventListener('resize',()=>{if(view==='game'&&following)requestAnimationFrame(()=>{if(following)scrollLatest()})})
+let last=performance.now()
+function frame(now){
+ let dt=clamp(now-last,0,245);last=now
+ if(view==='game'&&!document.hidden&&!sheet.open&&!g.done){
+  if(elapse(g,dt))update()
+  else clockPaint()
+ }
+ requestAnimationFrame(frame)
+}
+document.addEventListener('visibilitychange',()=>{last=performance.now();if(view==='game'&&document.hidden)save()})
+window.addEventListener('pagehide',()=>{if(view==='game')save()})
+
+
+;
+function illustration(svg){
+ return new Promise((ok,fail)=>{
+  let im=new Image()
+  im.onload=()=>ok(im);im.onerror=()=>fail(Error('插画未载入'))
+  im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)
+ })
+}
+async function makePoster(v){
+ const [group,moment,prize]=await Promise.all([illustration(art(v,'grad')),illustration(art(v,rooms[v.route],v.route)),illustration(memento(v.route*2+v.branch))])
+ const c=document.createElement('canvas');c.width=1080;c.height=1710
+ const p=c.getContext('2d'),black='#202940',teal='#087967',paper='#fff9eb',sun='#ffce4c'
+ const rect=(x,y,w,h,col)=>{p.fillStyle=col;p.fillRect(x,y,w,h)}
+ const label=(s,x,y,sz,col=black,weight=650,width=975)=>{
+  p.fillStyle=col;p.font=weight+' '+sz+'px "PingFang SC","Microsoft YaHei",sans-serif';p.fillText(s,x,y,width)
+ }
+ function wrap(s,x,y,max,sz,line){
+  let row=''
+  for(let l of s){
+   if(row.length>=max&&!('。？！”，、』」：'.includes(l))){label(row,x,y,sz,black,500,960);row='';y+=line}
+   row+=l
+  }
+  if(row)label(row,x,y,sz,black,500,960)
+ }
+ rect(0,0,1080,c.height,paper);p.drawImage(group,0,0,1080,540)
+ rect(0,530,1080,83,black)
+ label('大学四年   /   404 寝室',54,585,37,sun,800)
+ p.textAlign='right';label('NO. '+v.id,1025,585,31,'#fff9eb');p.textAlign='left'
+ label(v.name+'  ·  '+schools[v.school][0]+'  /  '+majors[v.major][0],56,687,37,teal,710,960)
+ let title=epilogue(v).title
+ rect(54,788,Math.min(950,title.length*83+18),32,sun);label(title,52,807,83,black,900,746)
+ p.save();p.translate(924,803);p.rotate(.15);p.drawImage(prize,-99,-99,198,198);p.restore()
+ label(v.role+'   →   '+v.out[0],58,889,45,black,750)
+ rect(56,938,968,2,'#cec9b7')
+ let stats=[['累计 GPA',v.gpa.toFixed(2)],[arc(v).skill,Math.round(v.skill)],['项目',Math.round(v.stats[1])],['社团',Math.round(v.stats[2])]]
+ stats.forEach(([name,num],i)=>{let x=58+i*249;label(name,x,1001,32,teal);label(num,x,1074,61,black,800)})
+ rect(56,1115,968,2,'#cec9b7')
+ p.save();p.translate(58,1154);p.rotate(-.036);rect(-6,-6,369,194,black);p.drawImage(moment,0,0,357,182);rect(120,-17,113,31,'#ffce4cca');p.restore()
+ label('大三上  /  '+arc(v).name,469,1185,32,teal)
+ wrap('我选了「'+v.log[31].choice+'」',469,1249,12,40,55)
+ label('离校那天',57,1412,33,teal)
+ wrap(v.log[54].text,57,1475,23,39,56)
+ rect(0,1643,1080,67,sun);label('八学期  ·  '+v.credits+' 学分  ·  '+(extraIds(v).length?extras[extraIds(v)[0]-12][0]:projects[v.project][0]),55,1688,32)
+ p.textAlign='right';label('毕业留念  ✦',1023,1688,32)
+ return c.toDataURL('image/png')
+}
+async function finish(){
+ view='report';const id=++renderId,v=g,j=v.route*2+v.branch
+ let more=extraIds(v);book=[...new Set([...book,j,...more])];put('cards',book)
+ save();posterURL=''
+ app.innerHTML=`<section class="report">
+ <div class="split pad" style="min-height:60px"><h2>毕业留念</h2><div class="row">${widthKey()}${badge()}</div></div>
+ <div class="photo" id="photo">${art(g,'grad')}<p class="center">正在冲洗毕业照…</p></div>
+ <div class="pad"><div class="row"><button class="primary link" id="share" disabled onclick="share()">${icon('share')} 分享毕业照</button><a class="save link" id="png" style="padding:0 14px" download="大学四年-404.png">${icon('save')} 保存 PNG</a></div>
+ <small id="hint" class="minor center">也可以长按照片，保存到相册</small>
+ <div class="summary"><h2>${v.out[0]}</h2><p>${v.out[1]}</p></div><div class="entry"><b>四年的时间花在哪儿</b>
+ ${axes.map((a,i)=>`<div class="row" style="margin:8px 0"><small>${a}</small><span class="bar" style="height:10px"><i style="background:${ink[i]};width:${100*v.all[i]/Math.max(1,...v.all)}%"></i></span><b>${v.all[i]} 格</b></div>`).join('')}<small>每段计一次投入　·　八学期 GPA</small><p style="font-size:13px">${v.past.map(n=>n.toFixed(2)).join(' / ')}</p></div>
+ <div class="split"><small>结余 ¥${v.cash} · 值班 ${v.shifts} 次 · 补考 ${v.failed} 次</small>${button('查收支 ›','ledgerView()','tip')}</div>
+ ${more.length?'<h3 style="margin-top:12px">本局纪念章</h3>'+more.map(n=>button('✦ '+extras[n-12][0],'extraCard('+(n-12)+')','sm')).join(''):''}
+ <h3 style="margin-top:12px">留在记录里的几天</h3>
+ ${[g.guest?47:23,44,53].sort((a,b)=>a-b).map(n=>'<div class="entry"><small>'+dateAt(n)+'</small><p>'+v.log[n].text+'</p></div>').join('')}
+ <div class="actions more">${button('四年回看','historyPanel()','white')}${button('寝室通讯录','profileList()','white')}</div>
+ ${button('同一开局，换种过法','intro(true,parseInt(g.id,36))','outline full')}
+ ${button('再读四年  ↻','intro(true)','primary full')}</div></section>`
+ window.scrollTo(0,0)
+ try{
+  let url=await makePoster(v);if(renderId!==id)return
+  posterURL=url;$('photo').innerHTML='<img alt="本局毕业纪念卡" id="pic" src="'+url+'">'
+  $('png').href=url;$('share').disabled=false
+ }catch(error){if(id===renderId){$('photo').innerHTML=art(v,'grad')+button('重新生成照片','finish()','full');$('hint').textContent='未能生成，请重试'}}
+}
+async function share(){
+ try{
+  if(navigator.share&&navigator.canShare){
+   let bin=atob(posterURL.split(',')[1]),file=new File([Uint8Array.from(bin,l=>l.charCodeAt(0))],'大学四年-404.png',{type:'image/png'})
+   if(navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'大学四年 · '+epilogue(g).title});return}
+  }
+ }catch(e){if(e.name==='AbortError')return}
+ $('hint').textContent='已尝试下载。若没有弹窗，请长按上图保存后分享。';$('png').click()
+}
+book=get('cards',[]);intro();requestAnimationFrame(frame)
+
+
+</script></body></html>
