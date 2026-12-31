@@ -1,0 +1,6 @@
+#invite{position:absolute;inset:0;display:grid;place-items:center;background:#101529aa;z-index:22;padding:6%}
+#invite[hidden]{display:none!important}
+#invite>div{width:min(94%,355px);background:#fffae8;padding:18px;text-align:center;border-radius:18px;border:3px solid #191932;box-shadow:0 5px #191932;color:#191932}
+#invite img{position:static;display:block;width:min(100%,38dvh);height:auto;image-rendering:pixelated;max-width:100%;margin:14px auto}
+#invite #qrLink{display:block;padding:8px;background:white;font-size:16px;margin:0 auto 12px;width:100%;border-radius:8px;border:1px solid #bdb7a3;user-select:text;-webkit-user-select:text}
+#invite #qrClose{width:100%;background:#ffdb3c;font-size:18px;min-height:43px;border:2px solid #191932;border-radius:12px;color:#191932}

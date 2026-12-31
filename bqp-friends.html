@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#63c8ff">
+<meta name="referrer" content="no-referrer"><title>别抢跑！· 真人裁判</title>
+<link rel="stylesheet" href="bqp-friends/ui.css"><link rel="icon" href="data:,">
+</head>
+<body><main>
+<nav>
+<button id="leave" class="mini" hidden>退出</button>
+<span class="brand"><b id="badge">真人裁判</b><i id="sub">3–8 人</i></span>
+<button id="sound" class="mini" aria-label="切换音效"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3Z" fill="currentColor"/><path id="waves" d="M16 9q3 3 0 6M19 6q6 6 0 12"/></svg></button>
+</nav>
+<div class="scene"><canvas aria-label="等裁判打出金色枪火"></canvas>
+<div id="toast" role="status" hidden></div></div>
+<div class="tray">
+<section id="home">
+<h1>你来发令，谁会抢跑？</h1>
+<p>每人轮流发令。全员抢跑，裁判得分。</p>
+<button id="create" class="gold" disabled>当裁判，开个房</button>
+<form id="join"><input type="text" id="code" placeholder="输入 6 位房间码" inputmode="numeric" autocomplete="off" enterkeyhint="go" pattern="[0-9]{6}" required maxlength="6" aria-label="六位房间码"><button id="enter" disabled>加入</button></form>
+<div class="modes"><a href="bqp-friends/cpu.html">电脑发令</a><a href="bqp-friends/challenge/">同局挑战</a><a href="bqp-friends/same/">同屏双人</a></div>
+</section>
+<section id="room" hidden>
+<div class="share"><b id="number"></b><button id="copy">复制链接</button><button id="qr">二维码</button></div>
+<h1 id="headline"></h1><div id="seats"></div>
+<p id="tip"></p><button id="ready" class="gold">准备</button>
+</section>
+<section id="ref" hidden>
+<div id="meter"><i></i></div>
+<h1 id="feed">骗他们抢跑！</h1>
+<p id="ammo"></p>
+<div id="console">
+<button id="camera"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></svg>拍照</button>
+<button id="sneeze"><svg viewBox="0 0 24 24"><path d="m3 6 9 3m-8 4 9-1m-8 8 7-5M16 6l5 5-5 6"/></svg>喷嚏</button>
+<button class="gold" id="shot">开枪！</button>
+</div>
+</section>
+<section id="player" hidden>
+<h1 id="signal">认准金色枪火</h1>
+<p id="hint">只看枪口，别听他的。</p>
+<button class="gold" id="dash">起跑</button>
+</section>
+</div>
+<div id="invite" hidden><div role="dialog" aria-label="扫码进房"><h1>扫码进房</h1><img id="qrImage" alt="房间二维码"><input readonly aria-label="入房链接" id="qrLink"><button id="qrClose">关闭</button></div></div></main>
+<script src="bqp-friends/endpoint.js"></script><script src="bqp-friends/qrcode.js"></script><script src="bqp-friends/invite.js"></script><script src="bqp-friends/engine.js"></script><script src="bqp-friends/soundbank.js"></script><script src="bqp-friends/play.js"></script>
+</body></html>

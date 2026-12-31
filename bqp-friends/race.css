@@ -1,0 +1,35 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#153259;background:#102845;--ink:#142d51;--gold:#ffda37;--paper:#fff9df}
+body{margin:0;display:grid;place-items:center;height:100vh;height:100dvh;overscroll-behavior:none;background:repeating-linear-gradient(135deg,#112948 0 24px,#142d4e 24px 48px)}
+main{position:relative;width:min(100vw,62dvh,540px);height:100%;overflow:hidden;background:#7ed7fc;touch-action:none;isolation:isolate;user-select:none;-webkit-user-select:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;image-rendering:pixelated}
+nav,.row,form,.options,.lane{display:flex;align-items:center;gap:8px}
+nav{position:absolute;top:max(env(safe-area-inset-top),12px);left:4%;right:4%;font-size:14px}
+.grow{flex:1}button,a,input{color:inherit;font:inherit;font-weight:850;border-radius:14px;touch-action:manipulation}
+button,a{cursor:pointer;border:2.5px solid var(--ink);background:#fffceb;box-shadow:0 3px var(--ink);padding:9px 13px}
+button:active,a:active,.pressed{transform:translateY(3px);box-shadow:none!important}button:disabled{cursor:default;opacity:.78}
+nav button,.row button{border-width:2px;padding:8px 10px;font-size:13px}
+nav strong{background:var(--ink);color:#fff6d0;border-radius:12px;padding:9px 12px;letter-spacing:1px}
+#box{position:absolute;bottom:max(3.3%,env(safe-area-inset-bottom));left:5.5%;width:89%;background:var(--paper);border:3px solid var(--ink);box-shadow:0 6px var(--ink),inset 0 -4px #eed69c;border-radius:25px;padding:clamp(12px,2.15dvh,22px);text-align:center;max-height:80%;overflow:auto;touch-action:pan-y}
+h1{font-size:clamp(17px,2.5dvh,24px);margin:0 0 1.5dvh;letter-spacing:.3px}
+.big{width:100%;background:var(--gold);padding:0;height:clamp(48px,7.1dvh,74px);font-size:clamp(21px,3dvh,30px);border:3px solid var(--ink);box-shadow:0 4px var(--ink),inset 0 -5px #ffa822;text-shadow:0 1px #fff5ad}
+form{margin:2dvh 0 1.25dvh}input{height:clamp(41px,6dvh,58px);min-width:0;flex:1;font-size:16px;text-align:center;border:2px solid #abb8bf;background:#fff;user-select:text}
+.navy{background:#204873;color:white;padding:0 22px;height:clamp(40px,5.6dvh,56px)}
+.options a{border:0;box-shadow:none;background:none;text-decoration:none;padding:8px 0;flex:1;display:block;color:#195482;font-size:15px}
+.options a+a{border-left:2px solid #e0c996;border-radius:0}
+.row,.lane{justify-content:space-between}.row{margin:0 0 1.5dvh;font-size:17px}.row b{letter-spacing:1px}
+.lane{padding:4px 10px;border-radius:9px;font-size:clamp(13px,1.96dvh,18px);margin:2px 0;font-weight:700;font-variant-numeric:tabular-nums}
+.me{background:#ffe287}.out{color:#985043}.win{color:#156447}
+#note{font-size:clamp(12px,1.75dvh,16px);margin:1.5dvh 0;line-height:1.5;color:#44596b}
+#go{position:absolute;bottom:max(8%,env(safe-area-inset-bottom));left:15%;width:70%;text-align:center}
+#go button{height:10dvh;font-size:32px;letter-spacing:6px;border-radius:23px}
+#status{display:block;min-height:32px;color:#fffde8;font-size:19px;text-shadow:0 2px 2px #6d2727}
+#err{position:absolute;left:8%;right:8%;top:11%;background:#152f53;color:#ffec96;text-align:center;padding:12px;border-radius:16px;overflow-wrap:anywhere;user-select:text}
+[hidden]{display:none!important}
+@media(max-height:670px){#box{padding:10px 14px}h1{margin-bottom:7px}.options a{padding:5px 0}.row{margin-bottom:6px}nav button,nav strong{padding:6px 8px}form{margin:12px 0 7px}}
+@media(orientation:landscape) and (max-height:560px){main{width:min(100vw,470px)}#box{max-height:64%}}
+
+#address{width:100%;font-size:13px;height:36px;margin-bottom:8px}#status{font-size:clamp(14px,2.1dvh,19px)}
+nav{white-space:nowrap}nav>*{flex-shrink:0}nav .grow{flex:1 1 0}
+@media(max-width:390px){nav{gap:5px;left:3.5%;right:3.5%}nav strong{padding:9px 8px;font-size:13px;letter-spacing:0}nav button{padding:8px;min-height:35px}}
+@media(max-width:339px),(max-height:600px){nav{gap:4px;left:3%;right:3%;top:max(env(safe-area-inset-top),7px)}nav strong{font-size:12px;padding:7px}nav button{font-size:12px;padding:6px;min-height:33px}.lane{padding:3px 7px}}

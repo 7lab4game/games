@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>别抢跑！ · 同屏对决</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<main>
+<div class="hud"><button id="reset" aria-label="重新开始"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button><div class="cup">同屏对决<span>先得 3 分</span></div><button id="sound" aria-label="切换音效"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9Z" fill="currentColor"/><path id="waves" d="M16 9q3 3 0 6M19 6q6 6 0 12"/></svg></button></div>
+<section class="score"><div class="tag left">1P <b id="a">0</b></div><em id="round">VS</em><div class="tag right"><b id="b">0</b> 2P</div></section>
+<div id="view"><canvas></canvas></div>
+<div class="caption"><strong id="head">正在准备跑道…</strong><small id="sub">两个人各按一边</small></div>
+<div class="bar"><button class="pad left" id="p0"><b>1P</b><span>准备</span></button><button class="pad right" id="p1"><b>2P</b><span>准备</span></button></div>
+</main>
+<script src="engine.js"></script><script src="play.js"></script></body></html>
